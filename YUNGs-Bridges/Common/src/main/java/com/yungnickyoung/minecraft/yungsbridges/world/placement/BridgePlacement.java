@@ -52,15 +52,29 @@ public class BridgePlacement implements PlacementModifier {
         int seaLevel = placementContext.level().getSeaLevel() - 1;
         seaLevelMutable.setY(seaLevel);
 
+        int originChunkX = blockPos.getX() >> 4;
+        int originChunkZ = blockPos.getZ() >> 4;
+        int chunkMinX = originChunkX << 4;
+        int chunkMinZ = originChunkZ << 4;
+        // Center candidate spans around the current chunk so longer bridges (up to length 31)
+        // stay within the 3x3 chunk worldgen write/read radius (distance <= 1).
+        int majorAxisShift = (length + 1) / 2;
+
         for (int candidateMiddleMinorAxisOffset = width / 2 + widthOffset + 1; candidateMiddleMinorAxisOffset < 16 - width / 2 - widthOffset; candidateMiddleMinorAxisOffset++) {
-            for (int candidateStartMajorAxisOffset = 0; candidateStartMajorAxisOffset < 16; candidateStartMajorAxisOffset++) {
+            for (int i = 0; i < 16; i++) {
+                int candidateStartMajorAxisOffset = i - majorAxisShift;
                 BlockPos startingPos = isZAxis
-                    ? new BlockPos(blockPos.getX() + candidateMiddleMinorAxisOffset, seaLevel, blockPos.getZ() + candidateStartMajorAxisOffset)
-                    : new BlockPos(blockPos.getX() + candidateStartMajorAxisOffset, seaLevel, blockPos.getZ() + candidateMiddleMinorAxisOffset);
+                    ? new BlockPos(chunkMinX + candidateMiddleMinorAxisOffset, seaLevel, chunkMinZ + candidateStartMajorAxisOffset)
+                    : new BlockPos(chunkMinX + candidateStartMajorAxisOffset, seaLevel, chunkMinZ + candidateMiddleMinorAxisOffset);
 
                 BlockPos endingPos = isZAxis
-                    ? new BlockPos(blockPos.getX() + candidateMiddleMinorAxisOffset, seaLevel, blockPos.getZ() + candidateStartMajorAxisOffset + length + 1)
-                    : new BlockPos(blockPos.getX() + candidateStartMajorAxisOffset + length + 1, seaLevel, blockPos.getZ() + candidateMiddleMinorAxisOffset);
+                    ? new BlockPos(chunkMinX + candidateMiddleMinorAxisOffset, seaLevel, chunkMinZ + candidateStartMajorAxisOffset + length + 1)
+                    : new BlockPos(chunkMinX + candidateStartMajorAxisOffset + length + 1, seaLevel, chunkMinZ + candidateMiddleMinorAxisOffset);
+
+                if (!isWithinWriteRadius(originChunkX, originChunkZ, startingPos)
+                        || !isWithinWriteRadius(originChunkX, originChunkZ, endingPos)) {
+                    continue;
+                }
 
                 if (!(placementContext.getBlockState(startingPos).canOcclude()
                         && placementContext.getBlockState(endingPos).canOcclude()
@@ -78,7 +92,9 @@ public class BridgePlacement implements PlacementModifier {
                         } else {
                             seaLevelMutable.set(startingPos.getX(), startingPos.getY(), startingPos.getZ() + minorAxisSolidOffset);
                         }
-                        if (placementContext.getBlockState(seaLevelMutable).canOcclude() && placementContext.getHeight(Heightmap.Types.WORLD_SURFACE, seaLevelMutable.getX(), seaLevelMutable.getZ()) <= seaLevel + 1) {
+                        if (isWithinWriteRadius(originChunkX, originChunkZ, seaLevelMutable)
+                                && placementContext.getBlockState(seaLevelMutable).canOcclude()
+                                && placementContext.getHeight(Heightmap.Types.WORLD_SURFACE, seaLevelMutable.getX(), seaLevelMutable.getZ()) <= seaLevel + 1) {
                             numSolidBlocks++;
                         } else {
                             break;
@@ -96,7 +112,9 @@ public class BridgePlacement implements PlacementModifier {
                         } else {
                             seaLevelMutable.set(endingPos.getX(), endingPos.getY(), endingPos.getZ() + minorAxisSolidOffset);
                         }
-                        if (placementContext.getBlockState(seaLevelMutable).canOcclude() && placementContext.getHeight(Heightmap.Types.WORLD_SURFACE, seaLevelMutable.getX(), seaLevelMutable.getZ()) <= seaLevel + 1) {
+                        if (isWithinWriteRadius(originChunkX, originChunkZ, seaLevelMutable)
+                                && placementContext.getBlockState(seaLevelMutable).canOcclude()
+                                && placementContext.getHeight(Heightmap.Types.WORLD_SURFACE, seaLevelMutable.getX(), seaLevelMutable.getZ()) <= seaLevel + 1) {
                             numSolidBlocks++;
                         } else {
                             break;
@@ -113,11 +131,13 @@ public class BridgePlacement implements PlacementModifier {
                         } else {
                             seaLevelMutable.set(startingPos.getX() + majorAxisWaterOffset, seaLevel, startingPos.getZ() + minorAxisWaterOffset);
                         }
-                        if (!placementContext.getBlockState(seaLevelMutable).liquid()) {
+                        if (!isWithinWriteRadius(originChunkX, originChunkZ, seaLevelMutable)
+                                || !placementContext.getBlockState(seaLevelMutable).liquid()) {
                             isAllWater = false;
                             break;
                         }
                     }
+                    if (!isAllWater) break;
                 }
 
                 if (isAllWater) {
@@ -128,6 +148,11 @@ public class BridgePlacement implements PlacementModifier {
                 }
             }
         }
+    }
+
+    private static boolean isWithinWriteRadius(int originChunkX, int originChunkZ, BlockPos pos) {
+        return Math.abs((pos.getX() >> 4) - originChunkX) <= 1
+            && Math.abs((pos.getZ() >> 4) - originChunkZ) <= 1;
     }
 
     @Override

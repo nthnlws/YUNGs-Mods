@@ -518,7 +518,8 @@ public class BigTunnel extends BetterMineshaftPiece {
         for (int z = 0; z <= LOCAL_Z_END; z++) {
             for (int x = 3; x <= LOCAL_X_END - 3; x++) {
                 if (randomSource.nextFloat() < BetterMineshaftsCommon.CONFIG.spawnRates.lanternSpawnRate) {
-                    if (LANTERN.canSurvive(world, this.getWorldPos(x, LOCAL_Y_END - 1, z))) {
+                    BlockPos lanternPos = this.getWorldPos(x, LOCAL_Y_END - 1, z);
+                    if (box.isInside(lanternPos) && LANTERN.canSurvive(world, lanternPos)) {
                         this.placeBlock(world, LANTERN, x, LOCAL_Y_END - 1, z, box);
                         z += 20;
                     }
@@ -532,7 +533,7 @@ public class BigTunnel extends BetterMineshaftPiece {
         BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos();
         for (int z = 0; z <= LOCAL_Z_END; z++) {
             mutable.set(this.getWorldX(LOCAL_X_END / 2, z), this.getWorldY(1), this.getWorldZ(LOCAL_X_END / 2, z));
-            if (randomSource.nextFloat() < 0.5f && (this.getBlock(world, LOCAL_X_END / 2, 1, z, box).is(Blocks.AIR) || this.getBlock(world, LOCAL_X_END / 2, 1, z, box).is(Blocks.CAVE_AIR)) && ((BlockBehaviourAccessor) Blocks.RAIL).callCanSurvive(AIR, world, mutable)) {
+            if (box.isInside(mutable) && randomSource.nextFloat() < 0.5f && (this.getBlock(world, LOCAL_X_END / 2, 1, z, box).is(Blocks.AIR) || this.getBlock(world, LOCAL_X_END / 2, 1, z, box).is(Blocks.CAVE_AIR)) && ((BlockBehaviourAccessor) Blocks.RAIL).callCanSurvive(AIR, world, mutable)) {
                 this.placeBlock(world, Blocks.RAIL.defaultBlockState(), LOCAL_X_END / 2, 1, z, box);
             }
         }

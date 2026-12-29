@@ -100,10 +100,12 @@ public class SideRoomDungeon extends BetterMineshaftPiece {
 
         // Spawner
         BlockPos spawnerPos = this.getWorldPos(4, 1, 5);
-        world.setBlock(spawnerPos, Blocks.SPAWNER.defaultBlockState(), 2);
-        BlockEntity blockEntity = world.getBlockEntity(spawnerPos);
-        if (blockEntity instanceof SpawnerBlockEntity) {
-            ((SpawnerBlockEntity) blockEntity).setEntityId(EntityTypes.CAVE_SPIDER, randomSource);
+        if (box.isInside(spawnerPos)) {
+            world.setBlock(spawnerPos, Blocks.SPAWNER.defaultBlockState(), 2);
+            BlockEntity blockEntity = world.getBlockEntity(spawnerPos);
+            if (blockEntity instanceof SpawnerBlockEntity) {
+                ((SpawnerBlockEntity) blockEntity).setEntityId(EntityTypes.CAVE_SPIDER, randomSource);
+            }
         }
 
         // Cobwebs immediately surrounding chests

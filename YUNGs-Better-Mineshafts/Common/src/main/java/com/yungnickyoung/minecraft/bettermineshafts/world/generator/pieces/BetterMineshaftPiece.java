@@ -170,6 +170,7 @@ public abstract class BetterMineshaftPiece extends StructurePiece {
             for (int y = minY; y <= maxY; y++) {
                 for (int z = minZ; z <= maxZ; z++) {
                     BlockPos blockPos = getWorldPos(x, y, z);
+                    if (!box.isInside(blockPos)) continue;
                     BlockState state = this.getBlock(world, x, y, z, box);
                     BlockState stateBelow = this.getBlock(world, x, y - 1, z, box);
 
@@ -272,7 +273,7 @@ public abstract class BetterMineshaftPiece extends StructurePiece {
         // If lava below, generate chain up. Else, generate leg as normal.
         if (lavaBelow) {
             mutable = this.getWorldPos(x, 0, z);
-            if (!boundingBox.isInside(mutable)) return false;
+            if (!box.isInside(mutable)) return false;
 
             int realChainY = this.getWorldY(0);
             int length = 1;
@@ -376,9 +377,11 @@ public abstract class BetterMineshaftPiece extends StructurePiece {
         for (int x = minX; x <= maxX; ++x) {
             for (int y = minY; y <= maxY; ++y) {
                 for (int z = minZ; z <= maxZ; ++z) {
+                    BlockPos pos = this.getWorldPos(x, y, z);
+                    if (!boundingBox.isInside(pos)) continue;
                     // Don't allow overwriting placed chains
                     if (this.getBlock(world, x, y, z, boundingBox) == Blocks.IRON_CHAIN.defaultBlockState()) continue;
-                    if (blockState.canSurvive(world, this.getWorldPos(x, y, z))) {
+                    if (blockState.canSurvive(world, pos)) {
                         this.placeBlock(world, blockState, x, y, z, boundingBox);
                     }
                 }
@@ -393,10 +396,12 @@ public abstract class BetterMineshaftPiece extends StructurePiece {
         for (int x = minX; x <= maxX; ++x) {
             for (int y = minY; y <= maxY; ++y) {
                 for (int z = minZ; z <= maxZ; ++z) {
+                    BlockPos pos = this.getWorldPos(x, y, z);
+                    if (!boundingBox.isInside(pos)) continue;
                     // Don't allow overwriting placed chains
                     if (this.getBlock(world, x, y, z, boundingBox) == Blocks.IRON_CHAIN.defaultBlockState()) continue;
                     BlockState blockState = selector.get(randomSource);
-                    if (blockState.canSurvive(world, this.getWorldPos(x, y, z))) {
+                    if (blockState.canSurvive(world, pos)) {
                         this.placeBlock(world, blockState, x, y, z, boundingBox);
                     }
                 }
@@ -464,7 +469,9 @@ public abstract class BetterMineshaftPiece extends StructurePiece {
         for (int x = minX; x <= maxX; ++x) {
             for (int y = minY; y <= maxY; ++y) {
                 for (int z = minZ; z <= maxZ; ++z) {
-                    if (randomSource.nextFloat() < chance && blockState.canSurvive(world, this.getWorldPos(x, y, z))) {
+                    BlockPos pos = this.getWorldPos(x, y, z);
+                    if (!boundingBox.isInside(pos)) continue;
+                    if (randomSource.nextFloat() < chance && blockState.canSurvive(world, pos)) {
                         this.placeBlock(world, blockState, x, y, z, boundingBox);
                     }
                 }
@@ -577,13 +584,17 @@ public abstract class BetterMineshaftPiece extends StructurePiece {
      * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
     protected void chanceAddBlock(WorldGenLevel world, RandomSource randomSource, float chance, BlockState block, int x, int y, int z, BoundingBox boundingBox) {
-        if (randomSource.nextFloat() < chance && block.canSurvive(world, this.getWorldPos(x, y, z))) {
+        BlockPos pos = this.getWorldPos(x, y, z);
+        if (!boundingBox.isInside(pos)) return;
+        if (randomSource.nextFloat() < chance && block.canSurvive(world, pos)) {
             this.placeBlock(world, block, x, y, z, boundingBox);
         }
     }
 
     protected void chanceReplaceAir(WorldGenLevel world, RandomSource randomSource, float chance, BlockState block, int x, int y, int z, BoundingBox boundingBox) {
-        if (randomSource.nextFloat() < chance && block.canSurvive(world, this.getWorldPos(x, y, z)) && block.is(Blocks.AIR) || block.is(Blocks.CAVE_AIR)) {
+        BlockPos pos = this.getWorldPos(x, y, z);
+        if (!boundingBox.isInside(pos)) return;
+        if (randomSource.nextFloat() < chance && block.canSurvive(world, pos) && block.is(Blocks.AIR) || block.is(Blocks.CAVE_AIR)) {
             this.placeBlock(world, block, x, y, z, boundingBox);
         }
     }

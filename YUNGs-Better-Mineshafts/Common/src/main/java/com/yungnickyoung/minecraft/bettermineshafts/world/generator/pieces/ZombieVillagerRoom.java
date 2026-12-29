@@ -138,10 +138,12 @@ public class ZombieVillagerRoom extends BetterMineshaftPiece {
 
         // Mob spawner
         BlockPos spawnerPos = this.getWorldPos(3, 0, 3);
-        world.setBlock(spawnerPos, Blocks.SPAWNER.defaultBlockState(), 2);
-        BlockEntity blockEntity = world.getBlockEntity(spawnerPos);
-        if (blockEntity instanceof SpawnerBlockEntity) {
-            ((SpawnerBlockEntity) blockEntity).setEntityId(EntityTypes.ZOMBIE_VILLAGER, randomSource);
+        if (box.isInside(spawnerPos)) {
+            world.setBlock(spawnerPos, Blocks.SPAWNER.defaultBlockState(), 2);
+            BlockEntity blockEntity = world.getBlockEntity(spawnerPos);
+            if (blockEntity instanceof SpawnerBlockEntity) {
+                ((SpawnerBlockEntity) blockEntity).setEntityId(EntityTypes.ZOMBIE_VILLAGER, randomSource);
+            }
         }
 
         // Wall with redstone torch in corner

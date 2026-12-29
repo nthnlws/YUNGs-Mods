@@ -120,18 +120,20 @@ public class SideRoom extends BetterMineshaftPiece {
             generateLegs(world, randomSource, box);
 
         // Furnace 1
-        if (randomSource.nextInt(2) == 0) {
+        BlockPos furnacePos1 = this.getWorldPos(2, 1, 1);
+        if (box.isInside(furnacePos1) && randomSource.nextInt(2) == 0) {
             this.placeBlock(world, Blocks.FURNACE.defaultBlockState().setValue(FurnaceBlock.FACING, Direction.NORTH), 2, 1, 1, box);
-            BlockEntity blockEntity = world.getBlockEntity(this.getWorldPos(2, 1, 1));
+            BlockEntity blockEntity = world.getBlockEntity(furnacePos1);
             if (blockEntity instanceof FurnaceBlockEntity) {
                 ((FurnaceBlockEntity) blockEntity).setItem(1, new ItemStack(Items.COAL, randomSource.nextInt(33)));
             }
         }
 
         // Furnace 2
-        if (randomSource.nextInt(2) == 0) {
+        BlockPos furnacePos2 = this.getWorldPos(1, 1, 1);
+        if (box.isInside(furnacePos2) && randomSource.nextInt(2) == 0) {
             this.placeBlock(world, Blocks.FURNACE.defaultBlockState().setValue(FurnaceBlock.FACING, Direction.NORTH), 1, 1, 1, box);
-            BlockEntity blockEntity = world.getBlockEntity(this.getWorldPos(1, 1, 1));
+            BlockEntity blockEntity = world.getBlockEntity(furnacePos2);
             if (blockEntity instanceof FurnaceBlockEntity) {
                 ((FurnaceBlockEntity) blockEntity).setItem(1, new ItemStack(Items.COAL, randomSource.nextInt(33)));
             }
