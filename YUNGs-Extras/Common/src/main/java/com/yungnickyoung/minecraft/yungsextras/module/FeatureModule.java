@@ -1,48 +1,45 @@
 package com.yungnickyoung.minecraft.yungsextras.module;
 
 import com.yungnickyoung.minecraft.yungsapi.api.autoregister.AutoRegister;
+import com.yungnickyoung.minecraft.yungsapi.api.autoregister.AutoRegisterFeatureType;
 import com.yungnickyoung.minecraft.yungsextras.YungsExtrasCommon;
-import com.yungnickyoung.minecraft.yungsextras.world.config.DesertWellFeatureConfiguration;
-import com.yungnickyoung.minecraft.yungsextras.world.config.IdentifierFeatureConfiguration;
 import com.yungnickyoung.minecraft.yungsextras.world.feature.desert.*;
 import com.yungnickyoung.minecraft.yungsextras.world.feature.swamp.*;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 @AutoRegister(YungsExtrasCommon.MOD_ID)
 public class FeatureModule {
     /* Desert Features */
     @AutoRegister("desert_well")
-    public static Feature<DesertWellFeatureConfiguration> DESERT_WELL = new DesertWellFeature();
+    public static AutoRegisterFeatureType DESERT_WELL = AutoRegisterFeatureType.of(DesertWellFeature.CODEC);
 
     @AutoRegister("desert_obelisk")
-    public static Feature<IdentifierFeatureConfiguration> DESERT_OBELISK = new DesertObeliskFeature();
+    public static AutoRegisterFeatureType DESERT_OBELISK = AutoRegisterFeatureType.of(DesertObeliskFeature.CODEC);
 
     @AutoRegister("desert_giant_torch")
-    public static Feature<NoneFeatureConfiguration> DESERT_GIANT_TORCH = new DesertGiantTorchFeature();
+    public static AutoRegisterFeatureType DESERT_GIANT_TORCH = AutoRegisterFeatureType.of(DesertGiantTorchFeature.CODEC);
 
     @AutoRegister("desert_ruins_0")
-    public static Feature<NoneFeatureConfiguration> DESERT_RUINS_0 = new DesertSmallRuinsFeature();
+    public static AutoRegisterFeatureType DESERT_RUINS_0 = AutoRegisterFeatureType.of(DesertSmallRuinsFeature.CODEC);
 
     @AutoRegister("desert_chillzone")
-    public static Feature<NoneFeatureConfiguration> DESERT_CHILLZONE = new ChillzoneDesertFeature();
+    public static AutoRegisterFeatureType DESERT_CHILLZONE = AutoRegisterFeatureType.of(ChillzoneDesertFeature.CODEC);
 
     /* Swamp Features */
     @AutoRegister("swamp_pillar")
-    public static Feature<IdentifierFeatureConfiguration> SWAMP_PILLAR = new SwampPillarFeature();
+    public static AutoRegisterFeatureType SWAMP_PILLAR = AutoRegisterFeatureType.of(SwampPillarFeature.CODEC);
 
     @AutoRegister("swamp_ogre")
-    public static Feature<IdentifierFeatureConfiguration> SWAMP_OGRE = new SwampOgreFeature();
+    public static AutoRegisterFeatureType SWAMP_OGRE = AutoRegisterFeatureType.of(SwampOgreFeature.CODEC);
 
     @AutoRegister("swamp_cubby")
-    public static Feature<IdentifierFeatureConfiguration> SWAMP_CUBBY = new SwampCubbyFeature();
+    public static AutoRegisterFeatureType SWAMP_CUBBY = AutoRegisterFeatureType.of(SwampCubbyFeature.CODEC);
 
     @AutoRegister("swamp_arch")
-    public static Feature<IdentifierFeatureConfiguration> SWAMP_ARCH = new SwampArchFeature();
+    public static AutoRegisterFeatureType SWAMP_ARCH = AutoRegisterFeatureType.of(SwampArchFeature.CODEC);
 
     @AutoRegister("swamp_double_arch")
-    public static Feature<IdentifierFeatureConfiguration> SWAMP_DOUBLE_ARCH = new SwampDoubleArchFeature();
+    public static AutoRegisterFeatureType SWAMP_DOUBLE_ARCH = AutoRegisterFeatureType.of(SwampDoubleArchFeature.CODEC);
 
     @AutoRegister("swamp_church")
-    public static Feature<IdentifierFeatureConfiguration> SWAMP_CHURCH = new SwampChurchFeature();
+    public static AutoRegisterFeatureType SWAMP_CHURCH = AutoRegisterFeatureType.of(SwampChurchFeature.CODEC);
 }

@@ -39,7 +39,7 @@ public class LostCavesAmbientParticle extends SingleQuadParticle {
 
     @Override
     public float getQuadSize(float f) {
-        return this.quadSize * Mth.clamp(((float) this.age + f) / (float) this.lifetime * 32.0f, 0.0f, 1.0f);
+        return this.quadSize * Math.clamp(((float) this.age + f) / (float) this.lifetime * 32.0f, 0.0f, 1.0f);
     }
 
     @Override protected Layer getLayer() {

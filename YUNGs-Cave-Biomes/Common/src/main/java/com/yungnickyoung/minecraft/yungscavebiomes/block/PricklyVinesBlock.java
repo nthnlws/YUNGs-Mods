@@ -1,6 +1,5 @@
 package com.yungnickyoung.minecraft.yungscavebiomes.block;
 
-import com.mojang.serialization.MapCodec;
 import com.yungnickyoung.minecraft.yungscavebiomes.module.BlockModule;
 import com.yungnickyoung.minecraft.yungscavebiomes.module.DamageTypeModule;
 import com.yungnickyoung.minecraft.yungscavebiomes.module.EntityTypeModule;
@@ -9,7 +8,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -27,17 +26,11 @@ import org.jetbrains.annotations.NotNull;
 
 public class PricklyVinesBlock extends GrowingPlantHeadBlock {
     static final float HURT_SPEED_THRESHOLD = 0.003F;
-    public static final MapCodec<PricklyVinesBlock> CODEC = simpleCodec(PricklyVinesBlock::new);
 
     protected static final VoxelShape SHAPE = Block.box(4.0, 9.0, 4.0, 12.0, 16.0, 12.0);
 
     public PricklyVinesBlock(BlockBehaviour.Properties properties) {
         super(properties, Direction.DOWN, SHAPE, false, 0.1);
-    }
-
-    @Override
-    protected @NotNull MapCodec<? extends GrowingPlantHeadBlock> codec() {
-        return CODEC;
     }
 
     @Override
@@ -57,7 +50,7 @@ public class PricklyVinesBlock extends GrowingPlantHeadBlock {
 
     @Override
     protected void entityInside(final BlockState state, final Level level, final BlockPos pos, final Entity entity, final InsideBlockEffectApplier effectApplier, final boolean isPrecise) {
-        if (!(entity instanceof LivingEntity) || entity.getType() == EntityType.FOX || entity.getType() == EntityType.BEE || entity.getType() == EntityTypeModule.SAND_SNAPPER.get()) {
+        if (!(entity instanceof LivingEntity) || entity.getType() == EntityTypes.FOX || entity.getType() == EntityTypes.BEE || entity.getType() == EntityTypeModule.SAND_SNAPPER.get()) {
             return;
         }
         entity.makeStuckInBlock(state, new Vec3(0.8f, 0.75, 0.8f));

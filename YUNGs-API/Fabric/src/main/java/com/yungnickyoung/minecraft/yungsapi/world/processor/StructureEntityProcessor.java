@@ -11,7 +11,7 @@ import org.jetbrains.annotations.Nullable;
  * A {@link StructureProcessor} that processes entities.
  * May or may not also process blocks normally.
  */
-public abstract class StructureEntityProcessor extends StructureProcessor {
+public interface StructureEntityProcessor extends StructureProcessor {
 
     /**
      * Applies a processor to an entity in a structure component or Jigsaw piece.
@@ -36,10 +36,10 @@ public abstract class StructureEntityProcessor extends StructureProcessor {
      *         If a null value is returned, the entity being processed will be discarded.
      */
     @Nullable
-    public abstract StructureTemplate.StructureEntityInfo processEntity(ServerLevelAccessor serverLevelAccessor,
-                                                                        BlockPos structurePiecePos,
-                                                                        BlockPos structurePieceBottomCenterPos,
-                                                                        StructureTemplate.StructureEntityInfo localEntityInfo,
-                                                                        StructureTemplate.StructureEntityInfo globalEntityInfo,
-                                                                        StructurePlaceSettings structurePlaceSettings);
+    StructureTemplate.StructureEntityInfo processEntity(ServerLevelAccessor serverLevelAccessor,
+                                                        BlockPos structurePiecePos,
+                                                        BlockPos structurePieceBottomCenterPos,
+                                                        StructureTemplate.StructureEntityInfo localEntityInfo,
+                                                        StructureTemplate.StructureEntityInfo globalEntityInfo,
+                                                        StructurePlaceSettings structurePlaceSettings);
 }

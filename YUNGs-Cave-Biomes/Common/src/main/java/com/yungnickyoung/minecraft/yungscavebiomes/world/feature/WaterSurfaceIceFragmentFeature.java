@@ -1,24 +1,28 @@
 package com.yungnickyoung.minecraft.yungscavebiomes.world.feature;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.yungnickyoung.minecraft.yungscavebiomes.world.noise.CellularNoise;
 import com.yungnickyoung.minecraft.yungscavebiomes.world.noise.OpenSimplex2S;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import org.joml.Vector3f;
 
 import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.Queue;
 
-public class WaterSurfaceIceFragmentFeature extends Feature<NoneFeatureConfiguration> {
-    public WaterSurfaceIceFragmentFeature(Codec<NoneFeatureConfiguration> codec) {
-        super(codec);
+public record WaterSurfaceIceFragmentFeature() implements Feature {
+    public static final WaterSurfaceIceFragmentFeature INSTANCE = new WaterSurfaceIceFragmentFeature();
+    public static final MapCodec<WaterSurfaceIceFragmentFeature> CODEC = MapCodec.unit(INSTANCE);
+
+    @Override
+    public MapCodec<? extends Feature> codec() {
+        return CODEC;
     }
 
     // Flood-fill configuration.
@@ -39,9 +43,7 @@ public class WaterSurfaceIceFragmentFeature extends Feature<NoneFeatureConfigura
     private static final long CELL_NOISE_SEED_FLIP = 0x5AAEE84593A93C88L;
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        BlockPos origin = context.origin();
+    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
 
         // Call the thread-local allocation to perform the flood-fill.
         iceFragmentFillerThreadLocal.get().execute(origin, level);

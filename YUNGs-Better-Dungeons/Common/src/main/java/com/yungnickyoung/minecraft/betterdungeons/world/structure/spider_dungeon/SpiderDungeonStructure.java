@@ -7,7 +7,7 @@ import com.yungnickyoung.minecraft.betterdungeons.module.StructureTypeModule;
 import com.yungnickyoung.minecraft.betterdungeons.world.structure.spider_dungeon.piece.SpiderDungeonBigTunnelPiece;
 import com.yungnickyoung.minecraft.betterdungeons.world.structure.spider_dungeon.piece.SpiderDungeonPiece;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.levelgen.WorldGenerationContext;
+import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
@@ -32,7 +32,7 @@ public class SpiderDungeonStructure extends Structure {
     public Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
         int startX = context.chunkPos().getMiddleBlockX();
         int startZ = context.chunkPos().getMiddleBlockZ();
-        int startY = this.startHeight.sample(context.random(), new WorldGenerationContext(context.chunkGenerator(), context.heightAccessor()));
+        int startY = this.startHeight.sample(context.random(), VerticalAnchor.Context.from(context.chunkGenerator(), context.heightAccessor()));
         BlockPos startPos = new BlockPos(startX, startY, startZ);
 
         // Spider dungeons use traditional code-based structure gen instead of Jigsaw

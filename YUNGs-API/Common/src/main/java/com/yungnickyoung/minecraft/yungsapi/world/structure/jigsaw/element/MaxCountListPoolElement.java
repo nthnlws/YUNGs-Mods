@@ -11,6 +11,7 @@ import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElementTy
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 /**
@@ -31,7 +32,7 @@ public class MaxCountListPoolElement extends ListPoolElement implements IMaxCoun
     protected final String name;
 
     public MaxCountListPoolElement(List<StructurePoolElement> elements, StructureTemplatePool.Projection projection, String name, int maxCount) {
-        super(elements, projection);
+        super(elements, projection, Optional.empty());
         this.maxCount = maxCount;
         this.name = name;
     }

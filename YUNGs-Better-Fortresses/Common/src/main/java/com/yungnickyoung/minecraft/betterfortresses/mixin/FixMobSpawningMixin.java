@@ -32,7 +32,7 @@ public class FixMobSpawningMixin {
                                                         StructureManager structureManager, CallbackInfoReturnable<Boolean> cir) {
         if (category == MobCategory.MONSTER && level.getBlockState(pos.below()).is(Blocks.NETHER_BRICKS)) {
             Structure betterFortress = level.registryAccess().lookupOrThrow(Registries.STRUCTURE).getValue(BETTER_FORTRESS);
-            if (betterFortress != null && structureManager.getStructureAt(pos, betterFortress).isValid()) {
+            if (betterFortress != null && structureManager.getStructureAt(pos, betterFortress) != null) {
                 cir.setReturnValue(true);
             }
         }

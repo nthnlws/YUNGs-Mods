@@ -2,7 +2,6 @@ package com.yungnickyoung.minecraft.yungscavebiomes.block;
 
 import com.google.common.collect.Lists;
 import com.mojang.datafixers.util.Pair;
-import com.mojang.serialization.MapCodec;
 import com.yungnickyoung.minecraft.yungscavebiomes.module.BlockModule;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -32,8 +31,6 @@ import java.util.stream.Collectors;
 
 
 public class IceSheetBlock extends MultifaceSpreadeableBlock implements SimpleWaterloggedBlock {
-    public static final MapCodec<IceSheetBlock> CODEC = simpleCodec(IceSheetBlock::new);
-
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final BooleanProperty GLOWING = BlockStateProperties.LIT;
     public static final IntegerProperty GROWTH_DISTANCE = BlockStateProperties.AGE_3;
@@ -46,10 +43,6 @@ public class IceSheetBlock extends MultifaceSpreadeableBlock implements SimpleWa
                 .setValue(GLOWING, false)
                 .setValue(WATERLOGGED, false)
                 .setValue(GROWTH_DISTANCE, 0));
-    }
-
-    @Override public MapCodec<? extends MultifaceSpreadeableBlock> codec() {
-        return CODEC;
     }
 
     @Override
@@ -159,7 +152,7 @@ public class IceSheetBlock extends MultifaceSpreadeableBlock implements SimpleWa
     @Override
     public FluidState getFluidState(BlockState blockState) {
         if (blockState.getValue(WATERLOGGED)) {
-            return Fluids.WATER.getSource(false);
+            return Fluids.WATER.getSource();
         }
         return super.getFluidState(blockState);
     }
@@ -274,7 +267,7 @@ public class IceSheetBlock extends MultifaceSpreadeableBlock implements SimpleWa
             newBlockState = newBlockState.setValue(GROWTH_DISTANCE, spreadOriginBlockState.getValue(GROWTH_DISTANCE) - 1);
 
             if (bl) {
-                levelAccessor.getChunk(blockPos).markPosForPostprocessing(blockPos);
+                levelAccessor.getChunk(blockPos).markPosForPostProcessing(blockPos);
             }
 
             return levelAccessor.setBlock(blockPos, newBlockState, 2);

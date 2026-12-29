@@ -4,7 +4,6 @@
   "package": "com.yungnickyoung.minecraft.yungscavebiomes.mixin",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
-    "NoiseBasedChunkGeneratorMixin",
     "NoiseChunkMixin",
     "accessor.AbstractArrowAccessor",
     "accessor.AbstractCauldronBlockAccessor",
@@ -19,7 +18,6 @@
     "frosted_caves.AbstractArrowMixin",
     "frosted_caves.AbstractCauldronBlockMixin",
     "frosted_caves.AbstractThrownPotionMixin",
-    "frosted_caves.AquiferMixin",
     "frosted_caves.BlockMixin",
     "frosted_caves.CrossbowItemMixin",
     "frosted_caves.EntityMixin",
@@ -36,7 +34,6 @@
   "client": [
     "lost_caves.client.ClientLevelMixin",
     "lost_caves.client.ClientPacketListenerMixin",
-    "lost_caves.client.DecoratedPotRendererMixin",
     "lost_caves.client.FogRendererMixin",
     "lost_caves.client.LocalPlayerMixin",
     "lost_caves.client.SheetsMixin",

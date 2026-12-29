@@ -1,24 +1,19 @@
 package com.yungnickyoung.minecraft.yungsbridges.world.placement;
 
 import com.mojang.serialization.MapCodec;
-import com.yungnickyoung.minecraft.yungsbridges.module.PlacementModifierTypeModule;
-
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.InclusiveRange;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
-import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
 
-
-import java.util.stream.Stream;
+import java.util.function.Consumer;
 
 /**
  * Properly initializes this placement's Random seed (which MC doesn't do on its own)
  * to maximize variability in feature placement.
  */
-
-
-public class RngInitializerPlacement extends PlacementModifier {
+public class RngInitializerPlacement implements PlacementModifier {
     private static final RngInitializerPlacement INSTANCE = new RngInitializerPlacement();
     public static final MapCodec<RngInitializerPlacement> CODEC = MapCodec.unit(() -> INSTANCE);
 
@@ -27,15 +22,20 @@ public class RngInitializerPlacement extends PlacementModifier {
     }
 
     @Override
-    public Stream<BlockPos> getPositions(PlacementContext placementContext, RandomSource randomSource, BlockPos blockPos) {
+    public void modify(PlacementContext placementContext, RandomSource randomSource, BlockPos blockPos, Consumer<BlockPos> output) {
         long a = randomSource.nextLong() | 1L;
         long b = randomSource.nextLong() | 1L;
         randomSource.setSeed(((blockPos.getX() * a * 951873395712L + 12132586) * (blockPos.getZ() * b * 132899567841L + 9789717)) ^ 313281234);
-        return Stream.of(blockPos);
+        output.accept(blockPos);
     }
 
     @Override
-    public PlacementModifierType<?> type() {
-        return PlacementModifierTypeModule.RNG_INITIALIZER_PLACEMENT;
+    public InclusiveRange<Integer> modifyXzDomain(InclusiveRange<Integer> inputDomain) {
+        return inputDomain;
+    }
+
+    @Override
+    public MapCodec<RngInitializerPlacement> codec() {
+        return CODEC;
     }
 }

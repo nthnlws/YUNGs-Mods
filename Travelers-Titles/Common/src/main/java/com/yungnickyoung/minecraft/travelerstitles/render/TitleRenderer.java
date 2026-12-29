@@ -74,7 +74,7 @@ public class TitleRenderer<T> {
                 opacity = (int) (age * 255.0F / (float) titleFadeOutTicks);
             }
 
-            opacity = Mth.clamp(opacity, 0, 255);
+            opacity = Math.clamp(opacity, 0, 255);
             if (opacity > 8) {
                 // Set up render system
                 guiGraphics.pose().pushMatrix();

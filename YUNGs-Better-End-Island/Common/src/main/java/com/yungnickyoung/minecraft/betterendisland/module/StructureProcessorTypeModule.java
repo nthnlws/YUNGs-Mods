@@ -5,16 +5,16 @@ import com.yungnickyoung.minecraft.betterendisland.world.processor.BlockReplaceP
 import com.yungnickyoung.minecraft.betterendisland.world.processor.DragonEggProcessor;
 import com.yungnickyoung.minecraft.betterendisland.world.processor.ObsidianProcessor;
 import com.yungnickyoung.minecraft.yungsapi.api.autoregister.AutoRegister;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
+import com.yungnickyoung.minecraft.yungsapi.api.autoregister.AutoRegisterStructureProcessorType;
 
 @AutoRegister(BetterEndIslandCommon.MOD_ID)
 public class StructureProcessorTypeModule {
     @AutoRegister("block_replace_processor")
-    public static StructureProcessorType<BlockReplaceProcessor> BLOCK_REPLACE_PROCESSOR = () -> BlockReplaceProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType BLOCK_REPLACE_PROCESSOR = AutoRegisterStructureProcessorType.of(BlockReplaceProcessor.CODEC);
 
     @AutoRegister("obsidian_processor")
-    public static StructureProcessorType<ObsidianProcessor> OBSIDIAN_PROCESSOR = () -> ObsidianProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType OBSIDIAN_PROCESSOR = AutoRegisterStructureProcessorType.of(ObsidianProcessor.CODEC);
 
     @AutoRegister("dragon_egg_processor")
-    public static StructureProcessorType<DragonEggProcessor> DRAGON_EGG_PROCESSOR = () -> DragonEggProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType DRAGON_EGG_PROCESSOR = AutoRegisterStructureProcessorType.of(DragonEggProcessor.CODEC);
 }

@@ -21,7 +21,7 @@ import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ColoredFallingBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -41,11 +41,11 @@ public class BlockModule {
                     .strength(0.5f)
                     .forceSolidOn()
                     .dynamicShape()
-                    .pushReaction(PushReaction.DESTROY)
+                    .pushReaction(PushReaction.POPPED)
                     .offsetType(BlockBehaviour.OffsetType.XZ)
                     .instrument(NoteBlockInstrument.CHIME)
                     .isRedstoneConductor((blockState, blockGetter, blockPos) -> false)
-                    .sound(SoundType.GLASS)
+                    .sound(BlockSoundSets.GLASS)
                     .setId(ResourceKey.create(Registries.BLOCK, id("icicle")))))
             .withItem(() -> new Item.Properties().useBlockDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, id("icicle"))));
 
@@ -56,10 +56,10 @@ public class BlockModule {
                     .noOcclusion()
                     .instabreak()
                     .dynamicShape()
-                    .pushReaction(PushReaction.DESTROY)
+                    .pushReaction(PushReaction.POPPED)
                     .lightLevel(blockState -> 10)
                     .offsetType(BlockBehaviour.OffsetType.XZ)
-                    .sound(SoundType.GLASS)
+                    .sound(BlockSoundSets.GLASS)
             .setId(ResourceKey.create(Registries.BLOCK, id("frost_lily")))))
             .withItem(() -> new Item.Properties().useBlockDescriptionPrefix().stacksTo(16).setId(ResourceKey.create(Registries.ITEM, id("frost_lily"))));
 
@@ -74,7 +74,7 @@ public class BlockModule {
                     .strength(3f)
                     .instrument(NoteBlockInstrument.CHIME)
                     .isRedstoneConductor((blockState, blockGetter, blockPos) -> false)
-                    .sound(SoundType.GLASS)
+                    .sound(BlockSoundSets.GLASS)
             .setId(ResourceKey.create(Registries.BLOCK, id("rare_ice")))))
             .withItem(() -> new Item.Properties().useBlockDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, id("rare_ice"))));
 
@@ -90,8 +90,8 @@ public class BlockModule {
                     .randomTicks()
                     .isValidSpawn((state, world, pos, entityType) -> true)
                     .isRedstoneConductor((blockState, blockGetter, blockPos) -> false)
-                    .pushReaction(PushReaction.DESTROY)
-                    .sound(SoundType.GLASS)
+                    .pushReaction(PushReaction.POPPED)
+                    .sound(BlockSoundSets.GLASS)
             .setId(ResourceKey.create(Registries.BLOCK, id("ice_sheet")))))
             .withItem(() -> new Item.Properties().useBlockDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, id("ice_sheet"))));
 
@@ -103,7 +103,7 @@ public class BlockModule {
                             .mapColor(MapColor.SAND)
                             .strength(0.5f)
                             .instrument(NoteBlockInstrument.SNARE)
-                            .sound(SoundType.SAND)
+                            .sound(BlockSoundSets.SAND)
                             .setId(ResourceKey.create(Registries.BLOCK, id("ancient_sand")))))
             .withItem(() -> new Item.Properties().useBlockDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, id("ancient_sand"))));
 
@@ -114,8 +114,8 @@ public class BlockModule {
                     .mapColor(MapColor.SAND)
                     .instrument(NoteBlockInstrument.SNARE)
                     .strength(0.25F)
-                    .sound(SoundType.SUSPICIOUS_SAND)
-                    .pushReaction(PushReaction.DESTROY)
+                    .sound(BlockSoundSets.SUSPICIOUS_SAND)
+                    .pushReaction(PushReaction.POPPED)
             .setId(ResourceKey.create(Registries.BLOCK, id("suspicious_ancient_sand"))),
                     SoundEvents.BRUSH_SAND,
                     SoundEvents.BRUSH_SAND_COMPLETED))
@@ -233,8 +233,8 @@ public class BlockModule {
                     .of()
                     .mapColor(MapColor.PLANT)
                     .randomTicks()
-                    .sound(SoundType.WOOL)
-                    .pushReaction(PushReaction.DESTROY)
+                    .sound(BlockSoundSets.WOOL)
+                    .pushReaction(PushReaction.POPPED)
                     .strength(0.4f)
                     .setId(ResourceKey.create(Registries.BLOCK, id("prickly_peach_cactus")))))
             .withItem(() -> new Item.Properties().useBlockDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, id("prickly_peach_cactus"))));
@@ -249,8 +249,8 @@ public class BlockModule {
                     .randomTicks()
                     .noCollision()
                     .instabreak()
-                    .pushReaction(PushReaction.DESTROY)
-                    .sound(SoundType.WEEPING_VINES)
+                    .pushReaction(PushReaction.POPPED)
+                    .sound(BlockSoundSets.WEEPING_VINES)
                     .setId(ResourceKey.create(Registries.BLOCK, id("prickly_vines")))))
             .withItem(() -> new Item.Properties().useBlockDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, id("prickly_vines"))));
 
@@ -260,8 +260,8 @@ public class BlockModule {
             .mapColor(MapColor.PLANT)
             .noCollision()
             .instabreak()
-            .pushReaction(PushReaction.DESTROY)
-            .sound(SoundType.WEEPING_VINES)
+            .pushReaction(PushReaction.POPPED)
+            .sound(BlockSoundSets.WEEPING_VINES)
             .setId(ResourceKey.create(Registries.BLOCK, id("prickly_vines_plant")))));
 
     public static final TagKey<Block> SAND_SNAPPER_BLOCKS = TagKey.create(Registries.BLOCK,

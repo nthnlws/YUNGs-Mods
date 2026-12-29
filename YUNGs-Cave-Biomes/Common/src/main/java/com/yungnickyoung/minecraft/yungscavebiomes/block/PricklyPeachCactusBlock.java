@@ -15,7 +15,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -23,6 +23,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -113,25 +114,25 @@ public class PricklyPeachCactusBlock extends Block implements BonemealableBlock 
     }
 
     @Override
-    public void spawnAfterBreak(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, ItemStack itemStack, boolean bl) {
-        super.spawnAfterBreak(blockState, serverLevel, blockPos, itemStack, bl);
+    public void spawnAfterBreak(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, ItemStack itemStack, boolean bl, @org.jspecify.annotations.Nullable Entity breaker) {
+        super.spawnAfterBreak(blockState, serverLevel, blockPos, itemStack, bl, breaker);
         if (blockState.hasProperty(FRUIT) && blockState.getValue(FRUIT)) {
             Block.popResource(serverLevel, blockPos, new ItemStack(ItemModule.PRICKLY_PEACH_ITEM.get(), 1));
         }
     }
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState) {
+    public boolean isValidBonemealTarget(LevelReader levelReader, BlockPos blockPos, BlockState blockState, BonemealSource source) {
         return blockState.hasProperty(FRUIT) && !blockState.getValue(FRUIT);
     }
 
     @Override
-    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos blockPos, BlockState blockState) {
+    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos blockPos, BlockState blockState, BonemealSource source) {
         return true;
     }
 
     @Override
-    public void performBonemeal(ServerLevel serverLevel, RandomSource random, BlockPos blockPos, BlockState blockState) {
+    public void performBonemeal(ServerLevel serverLevel, RandomSource random, BlockPos blockPos, BlockState blockState, BonemealSource source) {
         serverLevel.setBlock(blockPos, blockState.setValue(FRUIT, true).setValue(AGE, MAX_AGE), 2);
     }
 
@@ -192,7 +193,7 @@ public class PricklyPeachCactusBlock extends Block implements BonemealableBlock 
     private static void popFruit(Level level, BlockPos $$1) {
         if (level instanceof ServerLevel serverLevel && serverLevel.getGameRules().get(GameRules.BLOCK_DROPS)) {
             double x = (double) $$1.getX() + 0.5;
-            double y = (double) $$1.getY() + 0.5 - (EntityType.ITEM.getHeight() / 2.0F);
+            double y = (double) $$1.getY() + 0.5 - (EntityTypes.ITEM.getHeight() / 2.0F);
             double z = (double) $$1.getZ() + 0.5;
 
             double xOffset = Mth.nextDouble(level.getRandom(), 0.20, 0.25);

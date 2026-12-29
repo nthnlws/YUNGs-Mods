@@ -43,8 +43,8 @@ public abstract class EndergeticExpansionMixins extends Level {
     @Shadow
     public abstract SavedDataStorage getDataStorage();
 
-    protected EndergeticExpansionMixins(WritableLevelData $$0, ResourceKey<Level> $$1, RegistryAccess $$2, Holder<DimensionType> $$3, boolean $$4, boolean $$5, long $$6, int $$7) {
-        super($$0, $$1, $$2, $$3, $$4, $$5, $$6, $$7);
+    protected EndergeticExpansionMixins(WritableLevelData $$0, ResourceKey<Level> $$1, RegistryAccess $$2, Holder<DimensionType> $$3, boolean $$4, int $$5) {
+        super($$0, $$1, $$2, $$3, $$4, $$5);
     }
 
     /**

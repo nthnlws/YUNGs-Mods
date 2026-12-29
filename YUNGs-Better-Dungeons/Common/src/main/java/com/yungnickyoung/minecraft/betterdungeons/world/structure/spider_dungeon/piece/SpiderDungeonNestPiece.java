@@ -10,6 +10,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
@@ -23,7 +24,7 @@ import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
-import net.minecraft.world.level.levelgen.structure.StructurePieceAccessor;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePiecesBuilder;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.world.level.material.Fluids;
 
@@ -42,7 +43,7 @@ public class SpiderDungeonNestPiece extends SpiderDungeonPiece {
                                Z_MINRADIUS = 6, Z_MAXRADIUS = 10;
 
     private static final BlockStateRandomizer COBWEB_SELECTOR = BlockStateRandomizer.from(Blocks.COBWEB.defaultBlockState());
-    private static final BlockStateRandomizer WOOL_SELECTOR = BlockStateRandomizer.from(Blocks.WHITE_WOOL.defaultBlockState());
+    private static final BlockStateRandomizer WOOL_SELECTOR = BlockStateRandomizer.from(Blocks.WOOL.white().defaultBlockState());
 
     public SpiderDungeonNestPiece(BlockPos startPos, int pieceChainLength) {
         super(StructurePieceTypeModule.NEST, pieceChainLength, getInitialBoundingBox(startPos));
@@ -69,7 +70,7 @@ public class SpiderDungeonNestPiece extends SpiderDungeonPiece {
     }
 
     @Override
-    public void addChildren(StructurePiece structurePiece, StructurePieceAccessor structurePieceAccessor, RandomSource randomSource) {
+    public void addChildren(StructurePiece structurePiece, StructurePiecesBuilder structurePieceAccessor, RandomSource randomSource) {
         this.xRadius = randomSource.nextFloat() * (X_MAXRADIUS - X_MINRADIUS) + X_MINRADIUS;
         this.yRadius = randomSource.nextFloat() * (Y_MAXRADIUS - Y_MINRADIUS) + Y_MINRADIUS;
         this.zRadius = randomSource.nextFloat() * (Z_MAXRADIUS - Z_MINRADIUS) + Z_MINRADIUS;
@@ -118,16 +119,16 @@ public class SpiderDungeonNestPiece extends SpiderDungeonPiece {
         // Min and max values we need to consider for carving
         int minX = Mth.floor(caveStartX - xRadius) - chunkPos.x() * 16 - 1;
         int maxX = Mth.floor(caveStartX + xRadius) - chunkPos.x() * 16 + 1;
-        int minY = Mth.clamp(Mth.floor(caveStartY - yRadius) - 1, world.getMinY(), world.getMaxY());
-        int maxY = Mth.clamp(Mth.floor(caveStartY + yRadius) + 1, world.getMinY(), world.getMaxY());
+        int minY = Math.clamp(Mth.floor(caveStartY - yRadius) - 1, world.getMinY(), world.getMaxY());
+        int maxY = Math.clamp(Mth.floor(caveStartY + yRadius) + 1, world.getMinY(), world.getMaxY());
         int minZ = Mth.floor(caveStartZ - zRadius) - chunkPos.z() * 16 - 1;
         int maxZ = Mth.floor(caveStartZ + zRadius) - chunkPos.z() * 16 + 1;
 
         // Clamp min/max values to ensure the coordinates are chunk-local
-        minX = Mth.clamp(minX, 0, 15);
-        maxX = Mth.clamp(maxX, 0, 15);
-        minZ = Mth.clamp(minZ, 0, 15);
-        maxZ = Mth.clamp(maxZ, 0, 15);
+        minX = Math.clamp(minX, 0, 15);
+        maxX = Math.clamp(maxX, 0, 15);
+        minZ = Math.clamp(minZ, 0, 15);
+        maxZ = Math.clamp(maxZ, 0, 15);
 
         // Carve out room and surround with cobblestone shell
         for (float x = minX; x <= maxX; x++) {
@@ -169,7 +170,7 @@ public class SpiderDungeonNestPiece extends SpiderDungeonPiece {
                     float radialDist = radialXDist * radialXDist + radialYDist * radialYDist + radialZDist * radialZDist;
                     if (radialDist < 1.0) {
                         if (globalX == caveStartX && globalZ == caveStartZ && globalY > caveStartY) {
-                            this.placeBlock(world, Blocks.WHITE_WOOL.defaultBlockState(), globalX, globalY, globalZ, box);
+                            this.placeBlock(world, Blocks.WOOL.white().defaultBlockState(), globalX, globalY, globalZ, box);
                         } else if (!carvingMask.get(mask)) {
                             if (!BLOCK_BLACKLIST.contains(this.getBlock(world, globalX, globalY, globalZ, box).getBlock())) {
                                 this.placeBlock(world, Blocks.CAVE_AIR.defaultBlockState(), globalX, globalY, globalZ, box);
@@ -185,7 +186,7 @@ public class SpiderDungeonNestPiece extends SpiderDungeonPiece {
                         float radialDistShell = radialXDistShell * radialXDistShell + radialYDistShell * radialYDistShell + radialZDistShell * radialZDistShell;
                         if (radialDistShell < 1.0) {
                             if (globalX == caveStartX && globalZ == caveStartZ && globalY > caveStartY) { // Guarantee wool up to ceiling
-                                this.placeBlock(world, Blocks.WHITE_WOOL.defaultBlockState(), globalX, globalY, globalZ, box);
+                                this.placeBlock(world, Blocks.WOOL.white().defaultBlockState(), globalX, globalY, globalZ, box);
                             } else if (!carvingMask.get(mask)) { // Only place cobble shell on outer rim
                                 BlockState state = this.getBlock(world, globalX, globalY, globalZ, box);
 //                                if (!BLOCK_BLACKLIST.contains(state.getBlock())) { // Ignore blacklisted blocks
@@ -212,11 +213,11 @@ public class SpiderDungeonNestPiece extends SpiderDungeonPiece {
         this.placeSphereRandomized(world, box, (int) caveStartX, (int) caveStartY + 1, (int) caveStartZ, 2, decoRand, .5f, WOOL_SELECTOR, true);
 
         // Guarantee wool immediately around spawner
-        this.placeBlock(world, Blocks.WHITE_WOOL.defaultBlockState(), (int) caveStartX + 1, (int) caveStartY + 1, (int) caveStartZ, box);
-        this.placeBlock(world, Blocks.WHITE_WOOL.defaultBlockState(), (int) caveStartX - 1, (int) caveStartY + 1, (int) caveStartZ, box);
-        this.placeBlock(world, Blocks.WHITE_WOOL.defaultBlockState(), (int) caveStartX, (int) caveStartY + 1, (int) caveStartZ + 1, box);
-        this.placeBlock(world, Blocks.WHITE_WOOL.defaultBlockState(), (int) caveStartX, (int) caveStartY + 1, (int) caveStartZ - 1, box);
-        this.placeBlock(world, Blocks.WHITE_WOOL.defaultBlockState(), (int) caveStartX, (int) caveStartY, (int) caveStartZ, box);
+        this.placeBlock(world, Blocks.WOOL.white().defaultBlockState(), (int) caveStartX + 1, (int) caveStartY + 1, (int) caveStartZ, box);
+        this.placeBlock(world, Blocks.WOOL.white().defaultBlockState(), (int) caveStartX - 1, (int) caveStartY + 1, (int) caveStartZ, box);
+        this.placeBlock(world, Blocks.WOOL.white().defaultBlockState(), (int) caveStartX, (int) caveStartY + 1, (int) caveStartZ + 1, box);
+        this.placeBlock(world, Blocks.WOOL.white().defaultBlockState(), (int) caveStartX, (int) caveStartY + 1, (int) caveStartZ - 1, box);
+        this.placeBlock(world, Blocks.WOOL.white().defaultBlockState(), (int) caveStartX, (int) caveStartY, (int) caveStartZ, box);
 
         // Surround cocoon with more cobweb
         this.placeSphereRandomized(world, box, (int) caveStartX, (int) caveStartY + 1, (int) caveStartZ, 3, decoRand, .5f, COBWEB_SELECTOR, true);
@@ -226,7 +227,7 @@ public class SpiderDungeonNestPiece extends SpiderDungeonPiece {
         if (box.isInside(startPos)) {
             BlockEntity spawnerTileEntity = world.getBlockEntity(startPos.relative(Direction.UP));
             if (spawnerTileEntity instanceof SpawnerBlockEntity) {
-                ((SpawnerBlockEntity) spawnerTileEntity).setEntityId(EntityType.CAVE_SPIDER, randomSource);
+                ((SpawnerBlockEntity) spawnerTileEntity).setEntityId(EntityTypes.CAVE_SPIDER, randomSource);
             } else {
                 BetterDungeonsCommon.LOGGER.warn("Expected cave spider spawner entity at {}, but found none!", startPos.relative(Direction.UP));
             }

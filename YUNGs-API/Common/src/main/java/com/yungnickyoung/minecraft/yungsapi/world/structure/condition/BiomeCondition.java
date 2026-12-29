@@ -13,6 +13,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 
 /**
  * Condition for constraining placement based on the biome at a structure piece's position.
@@ -61,11 +62,11 @@ public class BiomeCondition extends StructureCondition {
 
         // Get the biome at the piece's position, including the offset
         BlockPos checkPos = pieceEntry.getPiece().getPosition().offset(this.offset);
-        Holder<Biome> biome = biomeSource.getNoiseBiome(
-                QuartPos.fromBlock(checkPos.getX()),
-                QuartPos.fromBlock(checkPos.getY()),
-                QuartPos.fromBlock(checkPos.getZ()),
-                randomState.sampler());
+        Holder<Biome> biome = biomeSource.createResolver(randomState.createClimateSampler(SamplerContext.EMPTY_UNCACHED))
+                .getNoiseBiome(
+                        QuartPos.fromBlock(checkPos.getX()),
+                        QuartPos.fromBlock(checkPos.getY()),
+                        QuartPos.fromBlock(checkPos.getZ()));
         return biome.is(this.biomeTag);
     }
 }

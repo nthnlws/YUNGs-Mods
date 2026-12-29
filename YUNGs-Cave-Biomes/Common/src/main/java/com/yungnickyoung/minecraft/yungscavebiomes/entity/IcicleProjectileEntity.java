@@ -24,13 +24,13 @@ public class IcicleProjectileEntity extends AbstractArrow {
         super(entityType, level);
         this.setBaseDamage(1.5); // Regular arrows deal 2 damage
         this.pickup = Pickup.DISALLOWED;
-        this.setSoundEvent(SoundEvents.GLASS_BREAK);
+        this.setSoundEvent(SoundEvents.GLASS.breakSound().orElseThrow().value());
     }
 
     public IcicleProjectileEntity(Level level, LivingEntity shooter, ItemStack arrowItemStack, @Nullable ItemStack weaponItemStack) {
         super(EntityTypeModule.ICICLE.get(), shooter, level, arrowItemStack, weaponItemStack);
         this.pickup = Pickup.DISALLOWED;
-        this.setSoundEvent(SoundEvents.GLASS_BREAK);
+        this.setSoundEvent(SoundEvents.GLASS.breakSound().orElseThrow().value());
     }
 
     @Override
@@ -62,7 +62,7 @@ public class IcicleProjectileEntity extends AbstractArrow {
         if (this.level() instanceof ServerLevel serverLevel) {
             Services.PLATFORM.sendIcicleProjectileShatterS2CPacket(serverLevel, this.position());
         }
-        this.playSound(SoundEvents.GLASS_BREAK, 1.0F, 1.2F / (this.random.nextFloat() * 0.2F + 0.9F));
+        this.playSound(SoundEvents.GLASS.breakSound().orElseThrow().value(), 1.0F, 1.2F / (this.random.nextFloat() * 0.2F + 0.9F));
         this.discard();
     }
 

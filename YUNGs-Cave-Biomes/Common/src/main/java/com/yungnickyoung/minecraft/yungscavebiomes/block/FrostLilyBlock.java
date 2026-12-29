@@ -1,6 +1,5 @@
 package com.yungnickyoung.minecraft.yungscavebiomes.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -8,7 +7,6 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
@@ -32,17 +30,12 @@ import javax.annotation.Nullable;
 
 
 public class FrostLilyBlock extends BushBlock implements SimpleWaterloggedBlock {
-    public static final MapCodec<BushBlock> CODEC = simpleCodec(FrostLilyBlock::new);
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     private static final VoxelShape AABB = Block.box(2.0, 0.0, 2.0, 14.0, 4.0, 14.0);
 
     public FrostLilyBlock(BlockBehaviour.Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(WATERLOGGED, false));
-    }
-
-    @Override public MapCodec<BushBlock> codec() {
-        return CODEC;
     }
 
     @Override
@@ -69,7 +62,7 @@ public class FrostLilyBlock extends BushBlock implements SimpleWaterloggedBlock 
     @Override
     public FluidState getFluidState(BlockState blockState) {
         if (blockState.getValue(WATERLOGGED)) {
-            return Fluids.WATER.getSource(false);
+            return Fluids.WATER.getSource();
         }
         return super.getFluidState(blockState);
     }

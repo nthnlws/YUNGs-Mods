@@ -26,14 +26,12 @@ public class LostCavesAmbientSoundsHandler implements AmbientSoundHandler {
 
     private final LocalPlayer player;
     private final SoundManager soundManager;
-    private final BiomeManager biomeManager;
     private BiomeAmbientSoundsHandler.LoopSoundInstance lostCavesSound = new BiomeAmbientSoundsHandler.LoopSoundInstance(SoundModule.AMBIENT_LOST_CAVES.get());
     private boolean inLostCaves = false;
 
-    public LostCavesAmbientSoundsHandler(LocalPlayer localPlayer, SoundManager soundManager, BiomeManager biomeManager) {
+    public LostCavesAmbientSoundsHandler(LocalPlayer localPlayer, SoundManager soundManager) {
         this.player = localPlayer;
         this.soundManager = soundManager;
-        this.biomeManager = biomeManager;
     }
 
     @Override
@@ -43,7 +41,7 @@ public class LostCavesAmbientSoundsHandler implements AmbientSoundHandler {
             this.lostCavesSound.fadeOut();
         }
 
-        Holder<Biome> currBiome = this.biomeManager.getNoiseBiomeAtPosition(this.player.getX(), this.player.getY(), this.player.getZ());
+        Holder<Biome> currBiome = this.player.level().getBiome(this.player.blockPosition());
 
         // Start playing ambient sound when entering lost caves biome
         if (currBiome.is(BiomeModule.LOST_CAVES) && !this.inLostCaves) {

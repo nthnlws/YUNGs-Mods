@@ -4,7 +4,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.yungnickyoung.minecraft.yungsapi.api.world.structure.locate.LocateReplacer;
 import com.yungnickyoung.minecraft.yungsapi.world.structure.locate.LocateReplacerImpl;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.arguments.ResourceOrTagKeyArgument;
+import net.minecraft.commands.arguments.ResourceOrTagArgument;
 import net.minecraft.server.commands.LocateCommand;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,9 +22,10 @@ import java.util.Optional;
 public abstract class LocateCommandMixin {
     @Inject(method = "locateStructure", at = @At(value = "HEAD"))
     private static void yungsapi$overrideLocateVanillaStructure(CommandSourceStack cmdSource,
-                                                                ResourceOrTagKeyArgument.Result<Structure> result,
+                                                                ResourceOrTagArgument.Result<Structure> result,
                                                                 CallbackInfoReturnable<Integer> ci) throws CommandSyntaxException {
-        Optional<CommandSyntaxException> exception = LocateReplacerImpl.INSTANCE.getCommandException(result.unwrap());
+        Optional<CommandSyntaxException> exception = LocateReplacerImpl.INSTANCE.getCommandException(
+                result.unwrap().mapBoth(net.minecraft.core.Holder.Reference::key, net.minecraft.core.HolderSet.Named::key));
         if (exception.isPresent()) {
             throw exception.get();
         }

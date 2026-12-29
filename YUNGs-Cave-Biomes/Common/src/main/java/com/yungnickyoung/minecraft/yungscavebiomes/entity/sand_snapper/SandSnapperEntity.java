@@ -563,7 +563,7 @@ public class SandSnapperEntity extends PathfinderMob implements GeoEntity {
     }
 
     public void eatCactus(BlockPos cactusPos) {
-        BlockPos cactusBlockPos = new BlockPos(cactusPos);
+        BlockPos cactusBlockPos = cactusPos.immutable();
         BlockState state = this.level().getBlockState(cactusBlockPos);
         if (state.is(BlockModule.PRICKLY_PEACH_CACTUS.get()) && state.getValue(PricklyPeachCactusBlock.FRUIT)) {
             // Remove peach from cactus

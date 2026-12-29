@@ -31,99 +31,99 @@ import com.yungnickyoung.minecraft.betterdungeons.world.processor.zombie_dungeon
 import com.yungnickyoung.minecraft.betterdungeons.world.processor.zombie_dungeon.ZombieRotProcessor;
 import com.yungnickyoung.minecraft.betterdungeons.world.processor.zombie_dungeon.ZombieTombstoneSpawnerProcessor;
 import com.yungnickyoung.minecraft.yungsapi.api.autoregister.AutoRegister;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
+import com.yungnickyoung.minecraft.yungsapi.api.autoregister.AutoRegisterStructureProcessorType;
 
 @AutoRegister(BetterDungeonsCommon.MOD_ID)
 public class StructureProcessorTypeModule {
     @AutoRegister("mob_spawner_processor")
-    public static StructureProcessorType<MobSpawnerProcessor> MOB_SPAWNER_PROCESSOR = () -> MobSpawnerProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType MOB_SPAWNER_PROCESSOR = AutoRegisterStructureProcessorType.of(MobSpawnerProcessor.CODEC);
 
     @AutoRegister("head_processor")
-    public static StructureProcessorType<HeadProcessor> HEAD_PROCESSOR = () -> HeadProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType HEAD_PROCESSOR = AutoRegisterStructureProcessorType.of(HeadProcessor.CODEC);
 
     @AutoRegister("nether_block_processor")
-    public static StructureProcessorType<NetherBlockProcessor> NETHER_BLOCK_PROCESSOR = () -> NetherBlockProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType NETHER_BLOCK_PROCESSOR = AutoRegisterStructureProcessorType.of(NetherBlockProcessor.CODEC);
 
     @AutoRegister("candle_processor")
-    public static StructureProcessorType<CandleProcessor> CANDLE_PROCESSOR = () -> CandleProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType CANDLE_PROCESSOR = AutoRegisterStructureProcessorType.of(CandleProcessor.CODEC);
 
     /* Small dungeons */
     @AutoRegister("small_dungeon_ceiling_prop_processor")
-    public static StructureProcessorType<SmallDungeonCeilingPropProcessor> SMALL_DUNGEON_CEILING_PROP_PROCESSOR = () -> SmallDungeonCeilingPropProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType SMALL_DUNGEON_CEILING_PROP_PROCESSOR = AutoRegisterStructureProcessorType.of(SmallDungeonCeilingPropProcessor.CODEC);
 
     @AutoRegister("small_dungeon_ceiling_lamp_processor")
-    public static StructureProcessorType<SmallDungeonCeilingLampPropProcessor> SMALL_DUNGEON_CEILING_LAMP_PROCESSOR = () -> SmallDungeonCeilingLampPropProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType SMALL_DUNGEON_CEILING_LAMP_PROCESSOR = AutoRegisterStructureProcessorType.of(SmallDungeonCeilingLampPropProcessor.CODEC);
 
     @AutoRegister("small_dungeon_banner_processor")
-    public static StructureProcessorType<SmallDungeonBannerProcessor> SMALL_DUNGEON_BANNER_PROCESSOR = () -> SmallDungeonBannerProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType SMALL_DUNGEON_BANNER_PROCESSOR = AutoRegisterStructureProcessorType.of(SmallDungeonBannerProcessor.CODEC);
 
     @AutoRegister("small_dungeon_chest_processor")
-    public static StructureProcessorType<SmallDungeonChestProcessor> SMALL_DUNGEON_CHEST_PROCESSOR = () -> SmallDungeonChestProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType SMALL_DUNGEON_CHEST_PROCESSOR = AutoRegisterStructureProcessorType.of(SmallDungeonChestProcessor.CODEC);
 
     @AutoRegister("small_dungeon_cobblestone_processor")
-    public static StructureProcessorType<SmallDungeonCobblestoneProcessor> SMALL_DUNGEON_COBBLE_PROCESSOR = () -> SmallDungeonCobblestoneProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType SMALL_DUNGEON_COBBLE_PROCESSOR = AutoRegisterStructureProcessorType.of(SmallDungeonCobblestoneProcessor.CODEC);
 
     @AutoRegister("small_dungeon_leg_processor")
-    public static StructureProcessorType<SmallDungeonLegProcessor> SMALL_DUNGEON_LEG_PROCESSOR = () -> SmallDungeonLegProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType SMALL_DUNGEON_LEG_PROCESSOR = AutoRegisterStructureProcessorType.of(SmallDungeonLegProcessor.CODEC);
 
     @AutoRegister("small_dungeon_ceiling_processor")
-    public static StructureProcessorType<SmallDungeonCeilingProcessor> SMALL_DUNGEON_CEILING_PROCESSOR = () -> SmallDungeonCeilingProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType SMALL_DUNGEON_CEILING_PROCESSOR = AutoRegisterStructureProcessorType.of(SmallDungeonCeilingProcessor.CODEC);
 
     @AutoRegister("small_dungeon_ore_processor")
-    public static StructureProcessorType<SmallDungeonOreProcessor> SMALL_DUNGEON_ORE_PROCESSOR = () -> SmallDungeonOreProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType SMALL_DUNGEON_ORE_PROCESSOR = AutoRegisterStructureProcessorType.of(SmallDungeonOreProcessor.CODEC);
 
     /* Small Nether Dungeons */
     @AutoRegister("small_nether_dungeon_banner_processor")
-    public static StructureProcessorType<SmallNetherDungeonBannerProcessor> SMALL_NETHER_DUNGEON_BANNER_PROCESSOR = () -> SmallNetherDungeonBannerProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType SMALL_NETHER_DUNGEON_BANNER_PROCESSOR = AutoRegisterStructureProcessorType.of(SmallNetherDungeonBannerProcessor.CODEC);
 
     @AutoRegister("small_nether_dungeon_head_processor")
-    public static StructureProcessorType<SmallNetherDungeonHeadProcessor> SMALL_NETHER_DUNGEON_HEAD_PROCESSOR = () -> SmallNetherDungeonHeadProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType SMALL_NETHER_DUNGEON_HEAD_PROCESSOR = AutoRegisterStructureProcessorType.of(SmallNetherDungeonHeadProcessor.CODEC);
 
     @AutoRegister("small_nether_dungeon_lava_block_processor")
-    public static StructureProcessorType<SmallNetherDungeonLavaBlockProcessor> SMALL_NETHER_DUNGEON_LAVA_BLOCK_PROCESSOR = () -> SmallNetherDungeonLavaBlockProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType SMALL_NETHER_DUNGEON_LAVA_BLOCK_PROCESSOR = AutoRegisterStructureProcessorType.of(SmallNetherDungeonLavaBlockProcessor.CODEC);
 
     @AutoRegister("small_nether_dungeon_entrance_stairs_processor")
-    public static StructureProcessorType<SmallNetherDungeonEntranceStairsProcessor> SMALL_NETHER_DUNGEON_ENTRANCE_STAIRS_PROCESSOR = () -> SmallNetherDungeonEntranceStairsProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType SMALL_NETHER_DUNGEON_ENTRANCE_STAIRS_PROCESSOR = AutoRegisterStructureProcessorType.of(SmallNetherDungeonEntranceStairsProcessor.CODEC);
 
     @AutoRegister("small_nether_dungeon_leg_processor")
-    public static StructureProcessorType<SmallNetherDungeonLegProcessor> SMALL_NETHER_DUNGEON_LEG_PROCESSOR = () -> SmallNetherDungeonLegProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType SMALL_NETHER_DUNGEON_LEG_PROCESSOR = AutoRegisterStructureProcessorType.of(SmallNetherDungeonLegProcessor.CODEC);
 
     @AutoRegister("small_nether_dungeon_mob_spawner_processor")
-    public static StructureProcessorType<SmallNetherDungeonMobSpawner> SMALL_NETHER_DUNGEON_MOB_SPAWNER_PROCESSOR = () -> SmallNetherDungeonMobSpawner.CODEC;
+    public static AutoRegisterStructureProcessorType SMALL_NETHER_DUNGEON_MOB_SPAWNER_PROCESSOR = AutoRegisterStructureProcessorType.of(SmallNetherDungeonMobSpawner.CODEC);
 
     /* Skeleton dungeons */
     @AutoRegister("skeleton_dungeon_ruined_stone_bricks_processor")
-    public static StructureProcessorType<RuinedStoneBrickProcessor> SKELETON_DUNGEON_RUINED_STONE_BRICKS_PROCESSOR = () -> RuinedStoneBrickProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType SKELETON_DUNGEON_RUINED_STONE_BRICKS_PROCESSOR = AutoRegisterStructureProcessorType.of(RuinedStoneBrickProcessor.CODEC);
 
     @AutoRegister("skeleton_mob_spawner_processor")
-    public static StructureProcessorType<SkeletonMobSpawnerProcessor> SKELETON_MOB_SPAWNER_PROCESSOR = () -> SkeletonMobSpawnerProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType SKELETON_MOB_SPAWNER_PROCESSOR = AutoRegisterStructureProcessorType.of(SkeletonMobSpawnerProcessor.CODEC);
 
     @AutoRegister("skeleton_dungeon_leg_processor")
-    public static StructureProcessorType<SkeletonDungeonLegProcessor> SKELETON_DUNGEON_LEG_PROCESSOR = () -> SkeletonDungeonLegProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType SKELETON_DUNGEON_LEG_PROCESSOR = AutoRegisterStructureProcessorType.of(SkeletonDungeonLegProcessor.CODEC);
 
     /* Zombie dungeons */
 
     @AutoRegister("zombie_dungeon_cubby_processor")
-    public static StructureProcessorType<ZombieDungeonCubbyProcessor> ZOMBIE_DUNGEON_CUBBY_PROCESSOR = () -> ZombieDungeonCubbyProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType ZOMBIE_DUNGEON_CUBBY_PROCESSOR = AutoRegisterStructureProcessorType.of(ZombieDungeonCubbyProcessor.CODEC);
 
     @AutoRegister("zombie_dungeon_stair_processor")
-    public static StructureProcessorType<ZombieDungeonStairProcessor> ZOMBIE_DUNGEON_STAIR_PROCESSOR = () -> ZombieDungeonStairProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType ZOMBIE_DUNGEON_STAIR_PROCESSOR = AutoRegisterStructureProcessorType.of(ZombieDungeonStairProcessor.CODEC);
 
     @AutoRegister("zombie_mob_spawner_processor")
-    public static StructureProcessorType<ZombieMobSpawnerProcessor> ZOMBIE_MOB_SPAWNER_PROCESSOR = () -> ZombieMobSpawnerProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType ZOMBIE_MOB_SPAWNER_PROCESSOR = AutoRegisterStructureProcessorType.of(ZombieMobSpawnerProcessor.CODEC);
 
     @AutoRegister("zombie_tombstone_spawner_processor")
-    public static StructureProcessorType<ZombieTombstoneSpawnerProcessor> ZOMBIE_TOMBSTONE_SPAWNER_PROCESSOR = () -> ZombieTombstoneSpawnerProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType ZOMBIE_TOMBSTONE_SPAWNER_PROCESSOR = AutoRegisterStructureProcessorType.of(ZombieTombstoneSpawnerProcessor.CODEC);
 
     @AutoRegister("zombie_main_stairs_processor")
-    public static StructureProcessorType<ZombieMainStairsProcessor> ZOMBIE_MAIN_STAIRS_PROCESSOR = () -> ZombieMainStairsProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType ZOMBIE_MAIN_STAIRS_PROCESSOR = AutoRegisterStructureProcessorType.of(ZombieMainStairsProcessor.CODEC);
 
     @AutoRegister("zombie_rot_processor")
-    public static StructureProcessorType<ZombieRotProcessor> ZOMBIE_ROT_PROCESSOR = () -> ZombieRotProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType ZOMBIE_ROT_PROCESSOR = AutoRegisterStructureProcessorType.of(ZombieRotProcessor.CODEC);
 
     @AutoRegister("zombie_dungeon_leg_processor")
-    public static StructureProcessorType<ZombieDungeonLegProcessor> ZOMBIE_DUNGEON_LEG_PROCESSOR = () -> ZombieDungeonLegProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType ZOMBIE_DUNGEON_LEG_PROCESSOR = AutoRegisterStructureProcessorType.of(ZombieDungeonLegProcessor.CODEC);
 
     @AutoRegister("zombie_dungeon_flower_pot_processor")
-    public static StructureProcessorType<ZombieDungeonFlowerPotProcessor> ZOMBIE_DUNGEON_FLOWER_POT_PROCESSOR = () -> ZombieDungeonFlowerPotProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType ZOMBIE_DUNGEON_FLOWER_POT_PROCESSOR = AutoRegisterStructureProcessorType.of(ZombieDungeonFlowerPotProcessor.CODEC);
 }

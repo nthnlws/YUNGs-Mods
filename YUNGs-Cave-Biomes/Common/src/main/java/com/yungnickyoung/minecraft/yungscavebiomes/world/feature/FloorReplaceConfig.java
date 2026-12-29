@@ -6,11 +6,9 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
-
 import java.util.List;
 
-public class FloorReplaceConfig implements FeatureConfiguration {
+public class FloorReplaceConfig {
     public static final Codec<FloorReplaceConfig> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             BuiltInRegistries.BLOCK.byNameCodec().listOf().fieldOf("matches").forGetter(c -> c.matches),
             BlockState.CODEC.fieldOf("place").forGetter(c -> c.place),

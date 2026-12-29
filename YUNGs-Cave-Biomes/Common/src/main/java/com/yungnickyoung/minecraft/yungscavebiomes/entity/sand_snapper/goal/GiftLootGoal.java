@@ -8,7 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -156,10 +156,19 @@ public class GiftLootGoal extends Goal {
 
     @Nullable
     private Vec3 findTargetPos() {
-        return BlockPos.findClosestMatch(this.sandSnapper.getOnPos(), this.xzRange, this.yRange, this::isBlockAValidTarget)
-                .map(BlockPos::above)
-                .map(pos -> new Vec3(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5))
-                .orElse(null);
+        BlockPos origin = this.sandSnapper.getOnPos();
+        BlockPos best = null;
+        double bestDist = Double.MAX_VALUE;
+        for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-this.xzRange, -this.yRange, -this.xzRange), origin.offset(this.xzRange, this.yRange, this.xzRange))) {
+            if (this.isBlockAValidTarget(pos)) {
+                double d = pos.distSqr(origin);
+                if (d < bestDist) {
+                    bestDist = d;
+                    best = pos.immutable();
+                }
+            }
+        }
+        return best == null ? null : new Vec3(best.getX() + 0.5, best.getY() + 1, best.getZ() + 0.5);
     }
 
     private boolean isBlockAValidTarget(BlockPos blockPos) {
@@ -172,7 +181,7 @@ public class GiftLootGoal extends Goal {
         if (!loot.isEmpty()) {
             BlockPos spawnPos = this.sandSnapper.blockPosition();
             double x = (double) spawnPos.getX() + 0.5;
-            double y = (double) spawnPos.getY() + 0.5 - (EntityType.ITEM.getHeight() / 2.0F);
+            double y = (double) spawnPos.getY() + 0.5 - (EntityTypes.ITEM.getHeight() / 2.0F);
             double z = (double) spawnPos.getZ() + 0.5;
 
             RandomSource random = this.sandSnapper.getRandom();

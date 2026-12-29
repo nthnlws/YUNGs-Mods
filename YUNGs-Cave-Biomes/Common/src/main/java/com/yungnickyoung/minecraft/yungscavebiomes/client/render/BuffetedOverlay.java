@@ -5,8 +5,8 @@ import com.yungnickyoung.minecraft.yungscavebiomes.module.MobEffectModule;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.Lightmap;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -48,7 +48,7 @@ public class BuffetedOverlay {
                 : Math.max(this.ticks - deltaTicks, 0);
 
         if (!client.player.isSpectator() && this.ticks > 0) {
-            float opacity = Mth.clamp(this.ticks / (float) MAX_TICKS, 0, MAX_OPACITY);
+            float opacity = Math.clamp(this.ticks / (float) MAX_TICKS, 0, MAX_OPACITY);
 
             // Determine world light at player position
             BlockPos blockPos = client.player.blockPosition();
@@ -57,10 +57,10 @@ public class BuffetedOverlay {
             // Determine color based on light
             float brDiff = levelBrightness - this.brightness;
             this.brightness += 0.048f * brDiff;
-            this.brightness = Mth.clamp(this.brightness, MIN_BRIGHTNESS, MAX_BRIGHTNESS);
+            this.brightness = Math.clamp(this.brightness, MIN_BRIGHTNESS, MAX_BRIGHTNESS);
 
             graphics.blit(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     OVERLAY_TEXTURE,
                     0,
                     0,

@@ -10,17 +10,18 @@ import net.minecraft.client.renderer.fog.FogData;
 import net.minecraft.client.renderer.fog.environment.AtmosphericFogEnvironment;
 import net.minecraft.client.renderer.fog.environment.FogEnvironment;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.material.FogType;
+import org.joml.Vector3f;
+import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Objects;
 
 public class SandstormFogEnvironment extends FogEnvironment {
-    private static final int FOG_COLOR = ARGB.colorFromFloat(1f, 0.8f, 0.5f, 0.15f);
+    private static final Vector3fc FOG_COLOR = new Vector3f(0.8f, 0.5f, 0.15f);
 
     private final AtmosphericFogEnvironment wrapped = new AtmosphericFogEnvironment();
 
@@ -42,10 +43,10 @@ public class SandstormFogEnvironment extends FogEnvironment {
     }
 
     @Override
-    public int getBaseColor(final ClientLevel level, final Camera camera, final int renderDistance, final float partialTicks) {
-        int base = this.wrapped.getBaseColor(level, camera, renderDistance, partialTicks);
+    public Vector3fc getBaseColor(final ClientLevel level, final Camera camera, final int renderDistance, final float partialTicks) {
+        Vector3fc base = this.wrapped.getBaseColor(level, camera, renderDistance, partialTicks);
         if (this.fogLevel > 0) {
-            return ARGB.srgbLerp((float) this.fogLevel, base, FOG_COLOR);
+            return new Vector3f(base).lerp(FOG_COLOR, (float) this.fogLevel);
         } else {
             return base;
         }

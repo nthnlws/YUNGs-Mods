@@ -90,7 +90,7 @@ public class PharaohUtil {
     private static void tryClearTempleAtPosition(Entity pharaoh, ServerLevel serverLevel, BlockPos pos, DamageSource damageSource) {
         StructureStart structureStart = serverLevel.structureManager().getStructureWithPieceAt(pos, TagModule.APPLIES_MINING_FATIGUE);
 
-        if (structureStart.isValid()) {
+        if (structureStart != null) {
             BlockPos structureStartPos = structureStart.getChunkPos().getWorldPosition();
 
             // Clear temple state
@@ -99,7 +99,7 @@ public class PharaohUtil {
             // Collect list of all players in the temple
             List<ServerPlayer> playersInTemple = serverLevel.players().stream()
                     .filter(player -> serverLevel.isLoaded(player.blockPosition())
-                            && serverLevel.structureManager().getStructureWithPieceAt(player.blockPosition(), TagModule.APPLIES_MINING_FATIGUE).isValid())
+                            && serverLevel.structureManager().getStructureWithPieceAt(player.blockPosition(), TagModule.APPLIES_MINING_FATIGUE) != null)
                     .toList();
 
             // Clear mining fatigue for all players in the temple

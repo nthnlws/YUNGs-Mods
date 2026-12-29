@@ -1,6 +1,6 @@
 package com.yungnickyoung.minecraft.yungscavebiomes.world.feature;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.yungnickyoung.minecraft.yungscavebiomes.block.PricklyPeachCactusBlock;
 import com.yungnickyoung.minecraft.yungscavebiomes.module.BlockModule;
 import com.yungnickyoung.minecraft.yungscavebiomes.util.DistributionUtils;
@@ -11,11 +11,12 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
-public class PricklyPeachCactusPatchFeature extends Feature<NoneFeatureConfiguration> {
+public record PricklyPeachCactusPatchFeature() implements Feature {
+    public static final PricklyPeachCactusPatchFeature INSTANCE = new PricklyPeachCactusPatchFeature();
+    public static final MapCodec<PricklyPeachCactusPatchFeature> CODEC = MapCodec.unit(INSTANCE);
 
     public static final int MAX_PLACEMENT_ATTEMPTS = 13;
     public static final float PLACEMENT_SKIP_CHANCE = 0.25f;
@@ -24,15 +25,13 @@ public class PricklyPeachCactusPatchFeature extends Feature<NoneFeatureConfigura
     public static final int PLACEMENT_RADIUS_Y = 5;
     public static final float FRUIT_CHANCE = 0.4f;
 
-    public PricklyPeachCactusPatchFeature(Codec<NoneFeatureConfiguration> codec) {
-        super(codec);
+    @Override
+    public MapCodec<? extends Feature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        BlockPos origin = context.origin();
-        RandomSource random = context.random();
+    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
 
         int cactiRemaining = MAX_TOTAL_PLACEMENTS;
 

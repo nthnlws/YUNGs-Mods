@@ -10,7 +10,7 @@ import net.minecraft.util.Util;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.arguments.ResourceOrTagKeyArgument;
+import net.minecraft.commands.arguments.ResourceOrTagArgument;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
@@ -27,11 +27,11 @@ public class BiomeTitleCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext context, Commands.CommandSelection environment) {
         dispatcher.register(Commands.literal("biometitle")
                 .requires((source) -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
-                .then(Commands.argument("biome", ResourceOrTagKeyArgument.resourceOrTagKey(Registries.BIOME))
-                        .executes((ctx) -> displayTitle(ctx.getSource(), ResourceOrTagKeyArgument.getResourceOrTagKey(ctx, "biome", Registries.BIOME, INVALID_BIOME_EXCEPTION)))));
+                .then(Commands.argument("biome", ResourceOrTagArgument.resourceOrTag(Registries.BIOME))
+                        .executes((ctx) -> displayTitle(ctx.getSource(), ResourceOrTagArgument.getResourceOrTag(ctx, "biome", Registries.BIOME)))));
     }
 
-    public static int displayTitle(CommandSourceStack commandSource, ResourceOrTagKeyArgument.Result<Biome> biomeResult) throws CommandSyntaxException {
+    public static int displayTitle(CommandSourceStack commandSource, ResourceOrTagArgument.Result<Biome> biomeResult) throws CommandSyntaxException {
         Identifier biomeBaseKey;
         try {
             biomeBaseKey = Identifier.parse(biomeResult.asPrintable());

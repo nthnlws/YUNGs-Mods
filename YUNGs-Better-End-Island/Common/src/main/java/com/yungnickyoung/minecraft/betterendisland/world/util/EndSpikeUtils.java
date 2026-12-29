@@ -14,9 +14,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.levelgen.feature.EndSpikeFeature;
-import net.minecraft.world.level.levelgen.feature.SpikeFeature;
-import net.minecraft.world.level.levelgen.feature.configurations.EndSpikeConfiguration;
-import net.minecraft.world.level.levelgen.feature.configurations.SpikeConfiguration;
 import net.minecraft.world.phys.AABB;
 
 import java.util.List;
@@ -41,8 +38,7 @@ public class EndSpikeUtils {
             }
 
             // Place new spike
-            EndSpikeConfiguration spikeConfig = new EndSpikeConfiguration(true, ImmutableList.of(spike), null);
-            BetterSpikeFeature.placeSpike(serverLevel, RandomSource.create(), spikeConfig, spike, true);
+            BetterSpikeFeature.placeSpike(serverLevel, RandomSource.create(), true, java.util.Optional.empty(), spike, true);
         });
     }
 

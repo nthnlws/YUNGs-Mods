@@ -1,28 +1,30 @@
 package com.yungnickyoung.minecraft.yungscavebiomes.world.feature;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.yungnickyoung.minecraft.yungscavebiomes.block.IceSheetBlock;
 import com.yungnickyoung.minecraft.yungscavebiomes.module.BlockModule;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 
-public class IceSheetFeature extends Feature<IceSheetConfiguration> {
-    public IceSheetFeature(Codec<IceSheetConfiguration> codec) {
-        super(codec);
+public record IceSheetFeature(IceSheetConfiguration config) implements Feature {
+    public static final MapCodec<IceSheetFeature> CODEC = IceSheetConfiguration.CODEC.fieldOf("config")
+            .xmap(IceSheetFeature::new, IceSheetFeature::config);
+
+    @Override
+    public MapCodec<? extends Feature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<IceSheetConfiguration> featurePlaceContext) {
-        WorldGenLevel worldGenLevel = featurePlaceContext.level();
-        BlockPos originPos = featurePlaceContext.origin();
-        IceSheetConfiguration config = featurePlaceContext.config();
-        int radius = config.searchRange;
+    public boolean place(WorldGenLevel worldGenLevel, ChunkGenerator chunkGenerator, RandomSource random, BlockPos originPos) {
+        int radius = this.config.searchRange;
         BlockPos.MutableBlockPos blockPos = originPos.mutable();
         BlockPos.MutableBlockPos neighborPos = blockPos.mutable();
 
@@ -67,7 +69,7 @@ public class IceSheetFeature extends Feature<IceSheetConfiguration> {
                     if (blockState.is(BlockModule.ICE_SHEET.get())) {
                         blockState = blockState.setValue(IceSheetBlock.GROWTH_DISTANCE, 3);
                         worldGenLevel.setBlock(blockPos, blockState, Block.UPDATE_ALL);
-                        worldGenLevel.getChunk(blockPos).markPosForPostprocessing(blockPos);
+                        worldGenLevel.getChunk(blockPos).markPosForPostProcessing(blockPos);
                     }
                 }
             }

@@ -118,7 +118,7 @@ public class PieceInHorizontalDirectionCondition extends StructureCondition {
 
                 // Iterate our target pieces and check for a match with otherPiece
                 for (Identifier matchPieceId : matchPieces) {
-                    StructureTemplate structureTemplate = templateManager.getOrCreate(matchPieceId);
+                    StructureTemplate structureTemplate = templateManager.getOrEmpty(matchPieceId);
                     if (otherStructureTemplate == structureTemplate || matchPieceId.equals(ALL)) {
                         // This is one of the pieces we're searching for, so we test its bounding box
                         if (otherPiece.getBoundingBox().intersects(searchBox) && !otherPiece.getBoundingBox().intersects(piece.getBoundingBox())) {

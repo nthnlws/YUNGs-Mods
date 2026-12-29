@@ -6,12 +6,10 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
-
 import java.util.List;
 import java.util.Optional;
 
-public class ThreeLayerNoisySphereReplaceConfig implements FeatureConfiguration {
+public class ThreeLayerNoisySphereReplaceConfig {
     public static final Codec<ThreeLayerNoisySphereReplaceConfig> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             BuiltInRegistries.BLOCK.byNameCodec().listOf().fieldOf("matches").forGetter(c -> c.matches),
             BlockState.CODEC.optionalFieldOf("floor").forGetter(c -> c.floor),

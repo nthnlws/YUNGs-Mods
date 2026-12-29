@@ -135,7 +135,7 @@ public class SandstormClientData {
 
         // Random chance of spawning particle.
         // Chance is lower when sandstorm is first starting up.
-        double chance = Mth.clamp(Mth.lerp((this.totalSandstormDuration - sandstormTime) / 20.0, 0, 0.03), 0, 0.03);
+        double chance = Math.clamp(Mth.lerp((this.totalSandstormDuration - sandstormTime) / 20.0, 0, 0.03), 0, 0.03);
         if (random.nextDouble() > chance) {
             return;
         }
@@ -180,7 +180,7 @@ public class SandstormClientData {
         for (int i = 0; i < 667; ++i) {
             // Random chance of spawning particle.
             // Chance is lower when sandstorm is first starting up.
-            double chance = Mth.clamp(Mth.lerp((this.totalSandstormDuration - sandstormTime) / 20.0, 0, 0.03), 0, 0.03);
+            double chance = Math.clamp(Mth.lerp((this.totalSandstormDuration - sandstormTime) / 20.0, 0, 0.03), 0, 0.03);
             if (clientLevel.getRandom().nextDouble() > chance) {
                 continue;
             }

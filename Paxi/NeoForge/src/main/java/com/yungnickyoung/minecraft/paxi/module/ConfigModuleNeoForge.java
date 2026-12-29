@@ -11,7 +11,7 @@ import net.neoforged.neoforge.event.level.LevelEvent;
 
 public class ConfigModuleNeoForge {
     public static void init(IEventBus eventBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.COMMON, PaxiConfigNeoForge.SPEC, "paxi-neoforge-"
+        container.registerConfig(ModConfig.Type.LOCAL, PaxiConfigNeoForge.SPEC, "paxi-neoforge-"
                 + PaxiCommon.VERSION_CONFIG_STR + ".toml");
         NeoForge.EVENT_BUS.addListener(ConfigModuleNeoForge::onWorldLoad);
         eventBus.addListener(ConfigModuleNeoForge::onConfigChange);

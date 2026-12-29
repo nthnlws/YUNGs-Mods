@@ -26,7 +26,7 @@ public class LocalPlayerMixin {
 
     @Inject(method = "<init>", at = @At("RETURN"))
     public void yungscavebiomes_addLostCavesAmbientSoundHandler(final Minecraft minecraft, final ClientLevel level, final ClientPacketListener connection, final StatsCounter stats, final ClientRecipeBook recipeBook, final Input lastSentInput, final boolean wasSprinting, final ChatAbilities chatAbilities, final CallbackInfo ci) {
-        this.ambientSoundHandlers.add(new LostCavesAmbientSoundsHandler(_this(), minecraft.getSoundManager(), level.getBiomeManager()));
+        this.ambientSoundHandlers.add(new LostCavesAmbientSoundsHandler(_this(), minecraft.getSoundManager()));
     }
 
     @Unique

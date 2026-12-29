@@ -33,10 +33,8 @@ import java.util.function.Supplier;
  */
 @Mixin(ServerLevel.class)
 public abstract class ServerLevelMixin extends Level implements ISandstormServerDataProvider {
-    protected ServerLevelMixin(final WritableLevelData levelData, final ResourceKey<Level> dimension, final RegistryAccess registryAccess, final Holder<DimensionType> dimensionTypeRegistration, final boolean isClientSide, final boolean isDebug, final long biomeZoomSeed, final int maxChainedNeighborUpdates) {
-        super(
-                levelData, dimension, registryAccess, dimensionTypeRegistration, isClientSide, isDebug, biomeZoomSeed,
-                maxChainedNeighborUpdates);
+    protected ServerLevelMixin(final WritableLevelData levelData, final ResourceKey<Level> dimension, final RegistryAccess registryAccess, final Holder<DimensionType> dimensionTypeRegistration, final boolean isClientSide, final int maxChainedNeighborUpdates) {
+        super(levelData, dimension, registryAccess, dimensionTypeRegistration, isClientSide, maxChainedNeighborUpdates);
     }
 
     @Shadow public abstract SavedDataStorage getDataStorage();

@@ -102,7 +102,7 @@ public class EatPricklyPeachCactusGoal extends Goal {
         ).forEach(p -> {
             BlockState state = this.sandSnapper.level().getBlockState(p);
             if (state.is(BlockModule.PRICKLY_PEACH_CACTUS.get()) && state.getValue(PricklyPeachCactusBlock.FRUIT)) {
-                cactusPositions.add(new BlockPos(p));
+                cactusPositions.add(p.immutable());
             }
         });
 

@@ -1,17 +1,18 @@
 package com.yungnickyoung.minecraft.yungscavebiomes.world.feature;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.yungnickyoung.minecraft.yungscavebiomes.module.BlockModule;
 import com.yungnickyoung.minecraft.yungscavebiomes.util.DistributionUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
-public class CactusPatchFeature extends Feature<NoneFeatureConfiguration> {
+public record CactusPatchFeature() implements Feature {
+    public static final CactusPatchFeature INSTANCE = new CactusPatchFeature();
+    public static final MapCodec<CactusPatchFeature> CODEC = MapCodec.unit(INSTANCE);
 
     public static final int MAX_PLACEMENT_ATTEMPTS = 16;
     public static final float PLACEMENT_SKIP_CHANCE = 0.25f;
@@ -21,15 +22,13 @@ public class CactusPatchFeature extends Feature<NoneFeatureConfiguration> {
     public static final int MAX_CACTUS_HEIGHT = 3;
     public static final float CACTUS_HEIGHT_GROWTH_CHANCE = 0.3f;
 
-    public CactusPatchFeature(Codec<NoneFeatureConfiguration> codec) {
-        super(codec);
+    @Override
+    public MapCodec<? extends Feature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        BlockPos origin = context.origin();
-        RandomSource random = context.random();
+    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
 
         int cactiRemaining = MAX_TOTAL_PLACEMENTS;
 

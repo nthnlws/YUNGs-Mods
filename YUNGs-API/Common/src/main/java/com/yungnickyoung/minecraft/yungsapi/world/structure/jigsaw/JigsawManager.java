@@ -55,8 +55,8 @@ public class JigsawManager {
 
     ) {
         // Extract data from context
-        RegistryAccess registryAccess = generationContext.registryAccess();
-        Registry<StructureTemplatePool> registry = registryAccess.lookupOrThrow(Registries.TEMPLATE_POOL);
+        net.minecraft.core.HolderGetter.Provider registryAccess = generationContext.registryAccess();
+        net.minecraft.core.HolderGetter<StructureTemplatePool> registry = registryAccess.lookupOrThrow(Registries.TEMPLATE_POOL);
         ChunkGenerator chunkGenerator = generationContext.chunkGenerator();
         StructureTemplateManager structureManager = generationContext.structureTemplateManager();
         LevelHeightAccessor levelHeightAccessor = generationContext.heightAccessor();
@@ -266,7 +266,7 @@ public class JigsawManager {
             List<StructureTemplate.JigsawBlockInfo> shuffledJigsawBlocks = structurePoolElement.getShuffledJigsawBlocks(structureTemplateManager, startPos, rotation, rand);
             for (StructureTemplate.JigsawBlockInfo jigsawBlockInfo : shuffledJigsawBlocks) {
                 if (name.equals(jigsawBlockInfo.name())) {
-                    return Optional.of(jigsawBlockInfo.info().pos());
+                    return Optional.of(jigsawBlockInfo.pos());
                 }
             }
         } catch (ConcurrentModificationException e) {

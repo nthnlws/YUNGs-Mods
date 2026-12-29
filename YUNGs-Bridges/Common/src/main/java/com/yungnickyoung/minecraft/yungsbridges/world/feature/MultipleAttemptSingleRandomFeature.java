@@ -1,45 +1,55 @@
 package com.yungnickyoung.minecraft.yungsbridges.world.feature;
 
-import com.yungnickyoung.minecraft.yungsbridges.world.feature.config.MultipleAttemptSingleRandomFeatureConfig;
-
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-
 
 import java.util.List;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * Randomly iterates a list of features, attempting to generate each one.
  * Stops upon successful generation of a feature.
  */
+public record MultipleAttemptSingleRandomFeature(HolderSet<PlacedFeature> features) implements Feature {
+    public static final MapCodec<MultipleAttemptSingleRandomFeature> CODEC = RecordCodecBuilder.mapCodec(builder -> builder
+            .group(
+                    PlacedFeature.LIST_CODEC.fieldOf("features").forGetter(MultipleAttemptSingleRandomFeature::features)
+            ).apply(builder, MultipleAttemptSingleRandomFeature::new));
 
-
-public class MultipleAttemptSingleRandomFeature extends Feature<MultipleAttemptSingleRandomFeatureConfig> {
-    public MultipleAttemptSingleRandomFeature() {
-        super(MultipleAttemptSingleRandomFeatureConfig.CODEC);
+    @Override
+    public MapCodec<MultipleAttemptSingleRandomFeature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<MultipleAttemptSingleRandomFeatureConfig> context) {
-        List<PlacedFeature> placedFeatureList = context.config().getPlacedFeatures().stream().map(Holder::value).collect(Collectors.toList());
+    public Stream<Holder<Feature>> getSubFeatures() {
+        return this.features.stream().flatMap(placedFeature -> placedFeature.value().getFeatures());
+    }
+
+    @Override
+    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
+        List<PlacedFeature> placedFeatureList = this.features.stream().map(Holder::value).collect(Collectors.toList());
         int size = placedFeatureList.size();
 
         while (size > 0) {
-            // Get random feature from placedFeatureList
-            int i = context.random().nextInt(placedFeatureList.size());
+            int i = random.nextInt(placedFeatureList.size());
             PlacedFeature placedFeature = placedFeatureList.get(i);
 
-            // If it successfully generates, return true
-            if (placedFeature.place(context.level(), context.chunkGenerator(), context.random(), context.origin())) return true;
+            if (placedFeature.place(level, chunkGenerator, random, origin)) return true;
 
-            // Else, remove it from the placedFeatureList and continue
             placedFeatureList.remove(i);
             size--;
         }
 
-        return false; // No feature generated
+        return false;
     }
 }

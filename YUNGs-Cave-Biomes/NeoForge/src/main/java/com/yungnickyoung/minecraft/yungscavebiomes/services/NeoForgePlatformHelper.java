@@ -86,12 +86,12 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
 
     @Override
     public Supplier<Item> getIceCubeSpawnEggItem() {
-        return () -> new SpawnEggItem(new Item.Properties().spawnEgg(EntityTypeModule.ICE_CUBE.get()).setId(ResourceKey.create(Registries.ITEM, id("ice_cube_spawn_egg"))));
+        return () -> new SpawnEggItem(new Item.Properties().spawns(EntityTypeModule.ICE_CUBE.get()).setId(ResourceKey.create(Registries.ITEM, id("ice_cube_spawn_egg"))));
     }
 
     @Override
     public Supplier<Item> getSandSnapperSpawnEggItem() {
-        return () -> new SpawnEggItem(new Item.Properties().spawnEgg(EntityTypeModule.SAND_SNAPPER.get()).setId(ResourceKey.create(Registries.ITEM, id("sand_snapper_spawn_egg"))));
+        return () -> new SpawnEggItem(new Item.Properties().spawns(EntityTypeModule.SAND_SNAPPER.get()).setId(ResourceKey.create(Registries.ITEM, id("sand_snapper_spawn_egg"))));
     }
 
     @Override
@@ -103,9 +103,8 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
                         .of()
                         .instabreak()
                         .noOcclusion()
-                        .pushReaction(PushReaction.DESTROY)
+                        .pushReaction(PushReaction.POPPED)
                         .setId(ResourceKey.create(Registries.BLOCK, id("potted_prickly_peach_cactus"))));
-        ((FlowerPotBlock) Blocks.FLOWER_POT).addPlant(YungsCaveBiomesCommon.id("prickly_peach_cactus"), () -> flowerPotBlock);
         return flowerPotBlock;
     }
 

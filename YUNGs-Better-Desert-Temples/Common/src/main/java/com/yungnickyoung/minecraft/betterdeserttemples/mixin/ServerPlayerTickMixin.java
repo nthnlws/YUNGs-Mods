@@ -52,7 +52,7 @@ public abstract class ServerPlayerTickMixin extends Player {
             StructureStart structureStart = this.level().structureManager().getStructureWithPieceAt(playerPos, TagModule.APPLIES_MINING_FATIGUE);
 
             // Do not apply mining fatigue if player is not in temple
-            boolean isInTemple = this.level().isLoaded(playerPos) && structureStart.isValid();
+            boolean isInTemple = this.level().isLoaded(playerPos) && structureStart != null;
             if (!isInTemple) return;
 
             // Do not apply mining fatigue if temple has been cleared

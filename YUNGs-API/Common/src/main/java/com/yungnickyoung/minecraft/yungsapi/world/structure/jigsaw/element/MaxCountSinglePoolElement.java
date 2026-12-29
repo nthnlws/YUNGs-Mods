@@ -40,7 +40,7 @@ public class MaxCountSinglePoolElement extends SinglePoolElement implements IMax
                                      StructureTemplatePool.Projection projection,
                                      Optional<LiquidSettings> liquidSettings,
                                      String name, int maxCount) {
-        super(identifier, processors, projection, liquidSettings);
+        super(identifier, processors, projection, liquidSettings, Optional.empty());
         this.maxCount = maxCount;
         this.name = name;
     }

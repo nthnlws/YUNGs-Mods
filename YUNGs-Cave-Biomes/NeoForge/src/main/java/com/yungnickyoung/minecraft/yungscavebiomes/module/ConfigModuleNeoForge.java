@@ -11,7 +11,7 @@ import net.neoforged.neoforge.event.level.LevelEvent;
 
 public class ConfigModuleNeoForge {
     public static void init(IEventBus eventBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.COMMON, YCBNeoForgeConfig.SPEC, "yungscavebiomes-neoforge-" + YungsCaveBiomesCommon.MC_VERSION_STRING + ".toml");
+        container.registerConfig(ModConfig.Type.LOCAL, YCBNeoForgeConfig.SPEC, "yungscavebiomes-neoforge-" + YungsCaveBiomesCommon.MC_VERSION_STRING + ".toml");
         NeoForge.EVENT_BUS.addListener(ConfigModuleNeoForge::onWorldLoad);
         eventBus.addListener(ConfigModuleNeoForge::onConfigChange);
     }

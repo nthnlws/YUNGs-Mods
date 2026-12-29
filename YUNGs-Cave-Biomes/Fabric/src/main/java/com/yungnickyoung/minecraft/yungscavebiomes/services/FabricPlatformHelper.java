@@ -77,12 +77,12 @@ public class FabricPlatformHelper implements IPlatformHelper {
 
     @Override
     public Supplier<Item> getIceCubeSpawnEggItem() {
-        return () -> new SpawnEggItem(new Item.Properties().spawnEgg(EntityTypeModule.ICE_CUBE.get()).setId(ResourceKey.create(Registries.ITEM, id("ice_cube_spawn_egg"))));
+        return () -> new SpawnEggItem(new Item.Properties().spawns(EntityTypeModule.ICE_CUBE.get()).setId(ResourceKey.create(Registries.ITEM, id("ice_cube_spawn_egg"))));
     }
 
     @Override
     public Supplier<Item> getSandSnapperSpawnEggItem() {
-        return () -> new SpawnEggItem(new Item.Properties().spawnEgg(EntityTypeModule.SAND_SNAPPER.get()).setId(ResourceKey.create(Registries.ITEM, id("sand_snapper_spawn_egg"))));
+        return () -> new SpawnEggItem(new Item.Properties().spawns(EntityTypeModule.SAND_SNAPPER.get()).setId(ResourceKey.create(Registries.ITEM, id("sand_snapper_spawn_egg"))));
     }
 
     @Override
@@ -91,7 +91,7 @@ public class FabricPlatformHelper implements IPlatformHelper {
                 .of()
                 .instabreak()
                 .noOcclusion()
-                .pushReaction(PushReaction.DESTROY)
+                .pushReaction(PushReaction.POPPED)
                 .setId(ResourceKey.create(Registries.BLOCK, id("potted_prickly_peach_cactus"))));
     }
 
@@ -99,9 +99,8 @@ public class FabricPlatformHelper implements IPlatformHelper {
     public ResourceKey<DecoratedPotPattern> registerDecoratedPotPattern(String name, ResourceKey<Item> potterySherdItem) {
         Identifier resourceLocation = id(name);
 
-        // Register
+        // NOTE: In MC 26.4+, DECORATED_POT_PATTERN is a data-driven dynamic registry; patterns must be provided via datapack JSON.
         ResourceKey<DecoratedPotPattern> resourceKey = ResourceKey.create(Registries.DECORATED_POT_PATTERN, resourceLocation);
-        Registry.register(BuiltInRegistries.DECORATED_POT_PATTERN, resourceKey, new DecoratedPotPattern(resourceLocation));
 
         // Add the resource key and item to relevant data structures
         DecoratedPotPatternsModule.ALL_PATTERNS.add(resourceKey);

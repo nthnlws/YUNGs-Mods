@@ -1,3 +1,20 @@
+import com.yungnickyoung.build.YungBuildUtils
+
 plugins {
     id 'yung.loader.neoforge'
+}
+
+repositories {
+    maven { url 'https://maven.minecraftforge.net/' }
+    maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
+    maven { url 'https://maven.blamejared.com/' }
+}
+
+dependencies {
+    def mcVer = YungBuildUtils.getMinecraftVersion(project)
+    def geckoVer = YungBuildUtils.getVersionString(project, 'geckolib')
+    def tbVer = YungBuildUtils.getVersionString(project, 'terrablender')
+    implementation "com.geckolib:geckolib-neoforge-${mcVer}:${geckoVer}"
+    implementation "com.github.glitchfiend:TerraBlender-neoforge:${mcVer}-${tbVer}"
+    compileOnly "mezz.jei:jei-${mcVer}-neoforge-api:32.5.0.18"
 }

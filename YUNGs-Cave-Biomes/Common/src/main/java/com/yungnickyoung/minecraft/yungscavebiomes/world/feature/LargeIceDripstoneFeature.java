@@ -1,6 +1,6 @@
 package com.yungnickyoung.minecraft.yungscavebiomes.world.feature;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.yungnickyoung.minecraft.yungscavebiomes.module.BlockModule;
 import com.yungnickyoung.minecraft.yungscavebiomes.world.feature.util.DripstoneIceUtils;
 import net.minecraft.core.BlockPos;
@@ -13,32 +13,32 @@ import net.minecraft.util.valueproviders.FloatProvider;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Column;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.feature.DripstoneUtils;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nullable;
 import java.util.Optional;
 
-public class LargeIceDripstoneFeature extends Feature<LargeIceDripstoneConfiguration> {
-    public LargeIceDripstoneFeature(Codec<LargeIceDripstoneConfiguration> codec) {
-        super(codec);
+public record LargeIceDripstoneFeature(LargeIceDripstoneConfiguration config) implements Feature {
+    public static final MapCodec<LargeIceDripstoneFeature> CODEC = LargeIceDripstoneConfiguration.CODEC.fieldOf("config")
+            .xmap(LargeIceDripstoneFeature::new, LargeIceDripstoneFeature::config);
+
+    @Override
+    public MapCodec<? extends Feature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<LargeIceDripstoneConfiguration> featurePlaceContext) {
-        WorldGenLevel worldGenLevel = featurePlaceContext.level();
-        BlockPos origin = featurePlaceContext.origin();
+    public boolean place(WorldGenLevel worldGenLevel, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
         SectionPos originSectionPos = SectionPos.of(origin);
-        LargeIceDripstoneConfiguration config = featurePlaceContext.config();
-        RandomSource random = featurePlaceContext.random();
+        LargeIceDripstoneConfiguration config = this.config;
 
         if (!DripstoneIceUtils.isEmptyOrWater(worldGenLevel, origin)) return false;
 
-        Optional<Column> optionalColumn = Column.scan(worldGenLevel, origin, config.floorToCeilingSearchRange, DripstoneUtils::isEmptyOrWater, DripstoneUtils::isDripstoneBaseOrLava);
+        Optional<Column> optionalColumn = Column.scan(worldGenLevel, origin, config.floorToCeilingSearchRange, DripstoneIceUtils::isEmptyOrWater, DripstoneIceUtils::isDripstoneBaseOrLava);
 
         // Only continue if column is valid Range with height >= 4
         if (optionalColumn.isEmpty() || !(optionalColumn.get() instanceof Column.Range range)) return false;
@@ -46,7 +46,7 @@ public class LargeIceDripstoneFeature extends Feature<LargeIceDripstoneConfigura
 
         // Determine column radius
         int maxColumnRadius = (int) ((float) range.height() * config.maxColumnRadiusToCaveHeightRatio);
-        maxColumnRadius = Mth.clamp(maxColumnRadius, config.columnRadius.minInclusive(), config.columnRadius.maxInclusive());
+        maxColumnRadius = Math.clamp(maxColumnRadius, config.columnRadius.minInclusive(), config.columnRadius.maxInclusive());
         int columnRadius = Mth.randomBetweenInclusive(random, config.columnRadius.minInclusive(), maxColumnRadius);
 
         // Create stalactite and stalagmite objects

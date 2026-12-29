@@ -12,7 +12,7 @@ import net.neoforged.neoforge.event.level.LevelEvent;
 
 public class ConfigModuleNeoForge {
     public static void init(ModContainer container) {
-        container.registerConfig(ModConfig.Type.COMMON, YMTConfigNeoForge.SPEC, "yungsmenutweaks-neoforge-26_1.toml");
+        container.registerConfig(ModConfig.Type.LOCAL, YMTConfigNeoForge.SPEC, "yungsmenutweaks-neoforge-26_1.toml");
         NeoForge.EVENT_BUS.addListener(ConfigModuleNeoForge::onWorldLoad);
         YungsMenuTweaksNeoForge.loadingContextEventBus.addListener(ConfigModuleNeoForge::onConfigChange);
     }

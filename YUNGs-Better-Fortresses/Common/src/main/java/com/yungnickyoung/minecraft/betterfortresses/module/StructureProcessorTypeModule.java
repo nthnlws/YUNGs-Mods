@@ -9,29 +9,28 @@ import com.yungnickyoung.minecraft.betterfortresses.world.processor.PillarProces
 import com.yungnickyoung.minecraft.betterfortresses.world.processor.RedSandstoneStairsProcessor;
 import com.yungnickyoung.minecraft.betterfortresses.world.processor.StairPillarProcessor;
 import com.yungnickyoung.minecraft.yungsapi.api.autoregister.AutoRegister;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
+import com.yungnickyoung.minecraft.yungsapi.api.autoregister.AutoRegisterStructureProcessorType;
 
 @AutoRegister(BetterFortressesCommon.MOD_ID)
 public class StructureProcessorTypeModule {
     @AutoRegister("pillar_processor")
-    public static StructureProcessorType<PillarProcessor> PILLAR_PROCESSOR = () -> PillarProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType PILLAR_PROCESSOR = AutoRegisterStructureProcessorType.of(PillarProcessor.CODEC);
 
     @AutoRegister("stair_pillar_processor")
-    public static StructureProcessorType<StairPillarProcessor> STAIR_PILLAR_PROCESSOR = () -> StairPillarProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType STAIR_PILLAR_PROCESSOR = AutoRegisterStructureProcessorType.of(StairPillarProcessor.CODEC);
 
     @AutoRegister("red_sandstone_stairs_processor")
-    public static StructureProcessorType<RedSandstoneStairsProcessor> RED_SANDSTONE_STAIRS_PROCESSOR = () -> RedSandstoneStairsProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType RED_SANDSTONE_STAIRS_PROCESSOR = AutoRegisterStructureProcessorType.of(RedSandstoneStairsProcessor.CODEC);
 
     @AutoRegister("bridge_arch_processor")
-    public static StructureProcessorType<BridgeArchProcessor> BRIDGE_ARCH_PROCESSOR = () -> BridgeArchProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType BRIDGE_ARCH_PROCESSOR = AutoRegisterStructureProcessorType.of(BridgeArchProcessor.CODEC);
 
     @AutoRegister("liquid_block_processor")
-    public static StructureProcessorType<LiquidBlockProcessor> LIQUID_BLOCK_PROCESSOR = () -> LiquidBlockProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType LIQUID_BLOCK_PROCESSOR = AutoRegisterStructureProcessorType.of(LiquidBlockProcessor.CODEC);
 
     @AutoRegister("nether_wart_processor")
-    public static StructureProcessorType<NetherWartProcessor> NETHER_WART_PROCESSOR = () -> NetherWartProcessor.CODEC;
+    public static AutoRegisterStructureProcessorType NETHER_WART_PROCESSOR = AutoRegisterStructureProcessorType.of(NetherWartProcessor.CODEC);
 
     @AutoRegister("item_frame_processor")
-    public static StructureProcessorType<StructureProcessor> ITEM_FRAME_PROCESSOR = Services.PROCESSORS::itemFrameProcessorCodec;
+    public static AutoRegisterStructureProcessorType ITEM_FRAME_PROCESSOR = AutoRegisterStructureProcessorType.of(Services.PROCESSORS.itemFrameProcessorCodec());
 }

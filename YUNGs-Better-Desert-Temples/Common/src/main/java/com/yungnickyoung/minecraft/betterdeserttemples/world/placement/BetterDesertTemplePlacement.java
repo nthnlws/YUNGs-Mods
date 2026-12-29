@@ -4,35 +4,40 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.yungnickyoung.minecraft.betterdeserttemples.mixin.accessor.ChunkGeneratorStructureStateAccessor;
-import com.yungnickyoung.minecraft.betterdeserttemples.module.StructurePlacementTypeModule;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
+import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.RandomState;
-import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
+import net.minecraft.world.level.levelgen.WorldgenRandom;
+import net.minecraft.world.level.levelgen.structure.placement.AbstractSpreadingStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
-import net.minecraft.world.level.levelgen.structure.placement.StructurePlacementType;
 
 import java.util.Optional;
 
 /**
  * Custom structure placement that avoids intersecting with oceans and rivers.
  */
-public class BetterDesertTemplePlacement extends RandomSpreadStructurePlacement {
+public class BetterDesertTemplePlacement extends AbstractSpreadingStructurePlacement {
     public static final MapCodec<BetterDesertTemplePlacement> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
-            Vec3i.offsetCodec(16).optionalFieldOf("locate_offset", Vec3i.ZERO).forGetter(BetterDesertTemplePlacement::locateOffset),
-            FrequencyReductionMethod.CODEC.optionalFieldOf("frequency_reduction_method", FrequencyReductionMethod.DEFAULT).forGetter(BetterDesertTemplePlacement::frequencyReductionMethod),
-            Codec.floatRange(0.0F, 1.0F).optionalFieldOf("frequency", 1.0F).forGetter(BetterDesertTemplePlacement::frequency),
-            ExtraCodecs.NON_NEGATIVE_INT.fieldOf("salt").forGetter(BetterDesertTemplePlacement::salt),
-            ExclusionZone.CODEC.optionalFieldOf("exclusion_zone").forGetter(BetterDesertTemplePlacement::exclusionZone),
+            Vec3i.offsetCodec(16).optionalFieldOf("locate_offset", Vec3i.ZERO).forGetter(p -> p.locateOffset()),
+            FrequencyReductionMethod.CODEC.optionalFieldOf("frequency_reduction_method", FrequencyReductionMethod.DEFAULT).forGetter(p -> p.frequencyReductionMethod()),
+            Codec.floatRange(0.0F, 1.0F).optionalFieldOf("frequency", 1.0F).forGetter(p -> p.frequency()),
+            ExtraCodecs.NON_NEGATIVE_INT.fieldOf("salt").forGetter(p -> p.salt()),
+            ExclusionZone.CODEC.optionalFieldOf("exclusion_zone").forGetter(p -> p.exclusionZone()),
             ExtraCodecs.NON_NEGATIVE_INT.fieldOf("spacing").forGetter(BetterDesertTemplePlacement::spacing),
             ExtraCodecs.NON_NEGATIVE_INT.fieldOf("separation").forGetter(BetterDesertTemplePlacement::separation),
             RandomSpreadType.CODEC.optionalFieldOf("spread_type", RandomSpreadType.LINEAR).forGetter(BetterDesertTemplePlacement::spreadType)
     ).apply(instance, instance.stable(BetterDesertTemplePlacement::new)));
+
+    private final int spacing;
+    private final int separation;
+    private final RandomSpreadType spreadType;
 
     public BetterDesertTemplePlacement(Vec3i locateOffset,
                                        FrequencyReductionMethod frequencyReductionMethod,
@@ -42,7 +47,33 @@ public class BetterDesertTemplePlacement extends RandomSpreadStructurePlacement 
                                        Integer spacing,
                                        Integer separation,
                                        RandomSpreadType randomSpreadType) {
-        super(locateOffset, frequencyReductionMethod, frequency, salt, exclusionZone, spacing, separation, randomSpreadType);
+        super(locateOffset, frequencyReductionMethod, frequency, salt, exclusionZone);
+        this.spacing = spacing;
+        this.separation = separation;
+        this.spreadType = randomSpreadType;
+    }
+
+    public int spacing() {
+        return this.spacing;
+    }
+
+    public int separation() {
+        return this.separation;
+    }
+
+    public RandomSpreadType spreadType() {
+        return this.spreadType;
+    }
+
+    public ChunkPos getPotentialStructureChunk(long seed, int chunkX, int chunkZ) {
+        int spacedGridX = Math.floorDiv(chunkX, this.spacing);
+        int spacedGridZ = Math.floorDiv(chunkZ, this.spacing);
+        WorldgenRandom random = new WorldgenRandom(new LegacyRandomSource(0L));
+        random.setLargeFeatureWithSalt(seed, spacedGridX, spacedGridZ, this.salt());
+        int limit = this.spacing - this.separation;
+        int spreadX = this.spreadType.evaluate(random, limit);
+        int spreadZ = this.spreadType.evaluate(random, limit);
+        return new ChunkPos(spacedGridX * this.spacing + spreadX, spacedGridZ * this.spacing + spreadZ);
     }
 
     @Override
@@ -57,8 +88,8 @@ public class BetterDesertTemplePlacement extends RandomSpreadStructurePlacement 
                     structurePos.getX(), structurePos.getY(), structurePos.getZ(),
                     48, 2,
                     biomeHolder -> biomeHolder.is(BiomeTags.IS_RIVER) || biomeHolder.is(BiomeTags.IS_OCEAN),
-                    randomState.oreRandom().at(structurePos), true,
-                    randomState.sampler()
+                    randomState.getOrCreateRandomFactory(Identifier.withDefaultNamespace("ore")).at(structurePos), true,
+                    randomState
             ) != null;
             return !isOceanOrRiverNear;
         }
@@ -66,7 +97,7 @@ public class BetterDesertTemplePlacement extends RandomSpreadStructurePlacement 
     }
 
     @Override
-    public StructurePlacementType<?> type() {
-        return StructurePlacementTypeModule.BETTER_DESERT_TEMPLE_PLACEMENT;
+    public MapCodec<BetterDesertTemplePlacement> codec() {
+        return CODEC;
     }
 }

@@ -1,17 +1,20 @@
 package com.yungnickyoung.minecraft.yungscavebiomes.world.feature;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.yungnickyoung.minecraft.yungscavebiomes.world.noise.OpenSimplex2S;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
+import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
-public class PillarRockFeature extends Feature<SimpleBlockConfiguration> {
+public record PillarRockFeature(Holder<BlockStateProvider> toPlace) implements Feature {
+    public static final MapCodec<PillarRockFeature> CODEC = BlockStateProvider.CODEC.fieldOf("to_place")
+            .xmap(PillarRockFeature::new, PillarRockFeature::toPlace);
 
     // Radius range. Smaller radii are made more common than larger in this generator.
     private static final int RADIUS_MIN = 5;
@@ -38,18 +41,14 @@ public class PillarRockFeature extends Feature<SimpleBlockConfiguration> {
     public static final float NOISE_MODULATION_AMOUNT = 0.6f;
     private static final long NOISE_SEED_FLIP_MASK = 0x3A1CB2F559143519L;
 
-    public PillarRockFeature(Codec<SimpleBlockConfiguration> codec) {
-        super(codec);
+    @Override
+    public MapCodec<? extends Feature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<SimpleBlockConfiguration> context) {
-        WorldGenLevel level = context.level();
-        BlockPos origin = context.origin();
-        RandomSource random = context.random();
-
-        SimpleBlockConfiguration config = context.config();
-        BlockState state = config.toPlace().getState(level, random, context.origin());
+    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
+        BlockState state = this.toPlace.value().getState(level, random, origin);
         long noiseSeed = level.getSeed() ^ NOISE_SEED_FLIP_MASK;
 
         // Choose radius in a way that fits the range but makes smaller sizes more common.

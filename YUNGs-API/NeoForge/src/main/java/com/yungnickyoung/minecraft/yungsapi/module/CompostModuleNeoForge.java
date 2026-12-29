@@ -1,27 +1,20 @@
 package com.yungnickyoung.minecraft.yungsapi.module;
 
-import com.yungnickyoung.minecraft.yungsapi.api.autoregister.AutoRegister;
-import com.yungnickyoung.minecraft.yungsapi.api.autoregister.AutoRegisterUtils;
+import com.yungnickyoung.minecraft.yungsapi.YungsApiCommon;
 import it.unimi.dsi.fastutil.objects.Object2FloatMap;
 import it.unimi.dsi.fastutil.objects.Object2FloatOpenHashMap;
 import net.minecraft.world.level.ItemLike;
-import net.minecraft.world.level.block.ComposterBlock;
 
 /**
  * Handles items to be added as compostable.
+ * In MC 26.4+, compostability is driven by {@code DataComponents.COMPOSTABLE}.
  */
 public class CompostModuleNeoForge {
     public static final Object2FloatMap<ItemLike> COMPOSTABLES = new Object2FloatOpenHashMap<>();
 
-    /**
-     * Registers all recipes added with {@link AutoRegisterUtils#addCompostableItem}.
-     * Note that usage of the aforementioned method should be performed in a method annotated
-     * with {@link AutoRegister}. This method is explicitly called after all such methods have been invoked,
-     * during CommonSetup.
-     */
     public static void registerCompostables() {
-        // TODO ComposterBlock.COMPOSTABLES will be deprecated,
-        //  move to using json (see NeoForgeDataMaps.COMPOSTABLES) or switch to RegisterEvent
-        ComposterBlock.COMPOSTABLES.putAll(COMPOSTABLES);
+        if (!COMPOSTABLES.isEmpty()) {
+            YungsApiCommon.LOGGER.warn("AutoRegisterUtils.addCompostableItem is a no-op in MC 26.4+; use DataComponents.COMPOSTABLE instead.");
+        }
     }
 }

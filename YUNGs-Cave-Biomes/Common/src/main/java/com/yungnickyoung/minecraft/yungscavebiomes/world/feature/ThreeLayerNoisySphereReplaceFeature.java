@@ -1,38 +1,40 @@
 package com.yungnickyoung.minecraft.yungscavebiomes.world.feature;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.yungnickyoung.minecraft.yungscavebiomes.world.feature.util.NoisySphereUtils;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 
 import java.util.List;
 
-public class ThreeLayerNoisySphereReplaceFeature extends Feature<ThreeLayerNoisySphereReplaceConfig> {
+public record ThreeLayerNoisySphereReplaceFeature(ThreeLayerNoisySphereReplaceConfig config) implements Feature {
+    public static final MapCodec<ThreeLayerNoisySphereReplaceFeature> CODEC = ThreeLayerNoisySphereReplaceConfig.CODEC.fieldOf("config")
+            .xmap(ThreeLayerNoisySphereReplaceFeature::new, ThreeLayerNoisySphereReplaceFeature::config);
 
     private static final double NOISE_FREQUENCY_XZ = 0.15;
     private static final double NOISE_FREQUENCY_Y = 0.15;
     private static final long NOISE_SEED_FLIP_MASK = -0x6139D09B0B75F247L;
 
-    public ThreeLayerNoisySphereReplaceFeature(Codec<ThreeLayerNoisySphereReplaceConfig> codec) {
-        super(codec);
+    @Override
+    public MapCodec<? extends Feature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<ThreeLayerNoisySphereReplaceConfig> context) {
-        WorldGenLevel level = context.level();
-        BlockPos origin = context.origin();
-        int radiusMin = context.config().radiusMin;
-        int radiusMax = context.config().radiusMax;
-        List<Block> matches = context.config().matches;
-        long noiseSeed = context.level().getSeed() ^ NOISE_SEED_FLIP_MASK;
-        BlockState floor = context.config().floor.orElse(null);
-        BlockState ceiling = context.config().ceiling.orElse(null);
-        int floorWidth = context.config().floorWidth;
-        int ceilingWidth = context.config().ceilingWidth;
+    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
+        int radiusMin = this.config.radiusMin;
+        int radiusMax = this.config.radiusMax;
+        List<Block> matches = this.config.matches;
+        long noiseSeed = level.getSeed() ^ NOISE_SEED_FLIP_MASK;
+        BlockState floor = this.config.floor.orElse(null);
+        BlockState ceiling = this.config.ceiling.orElse(null);
+        int floorWidth = this.config.floorWidth;
+        int ceilingWidth = this.config.ceilingWidth;
 
         for (BlockPos here : new NoisySphereUtils.NoisySphereIterable(
                 origin, noiseSeed, NOISE_FREQUENCY_XZ, NOISE_FREQUENCY_Y, radiusMin, radiusMax)) {
@@ -57,7 +59,7 @@ public class ThreeLayerNoisySphereReplaceFeature extends Feature<ThreeLayerNoisy
                     }
                 }
                 if (!placed) {
-                    level.setBlock(here, context.config().regular, 3);
+                    level.setBlock(here, this.config.regular, 3);
                 }
             }
         }

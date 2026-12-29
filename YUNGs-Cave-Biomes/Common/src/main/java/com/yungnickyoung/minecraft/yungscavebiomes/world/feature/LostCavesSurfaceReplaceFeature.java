@@ -1,18 +1,18 @@
 package com.yungnickyoung.minecraft.yungscavebiomes.world.feature;
 
 import com.google.common.collect.ImmutableList;
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.yungnickyoung.minecraft.yungscavebiomes.module.BlockModule;
 import com.yungnickyoung.minecraft.yungscavebiomes.world.feature.util.NoisySphereUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 import java.util.List;
 
@@ -25,7 +25,10 @@ import java.util.List;
  * would be over-engineering. We can always generalize this in the future if we find ourselves wanting
  * similar behavior in other biomes.
  */
-public class LostCavesSurfaceReplaceFeature extends Feature<NoneFeatureConfiguration> {
+public record LostCavesSurfaceReplaceFeature() implements Feature {
+    public static final LostCavesSurfaceReplaceFeature INSTANCE = new LostCavesSurfaceReplaceFeature();
+    public static final MapCodec<LostCavesSurfaceReplaceFeature> CODEC = MapCodec.unit(INSTANCE);
+
     private static final double NOISE_FREQUENCY_XZ = 0.15;
     private static final double NOISE_FREQUENCY_Y = 0.15;
     private static final long NOISE_SEED_FLIP_MASK = -0x6139D09B0B75F247L;
@@ -33,15 +36,14 @@ public class LostCavesSurfaceReplaceFeature extends Feature<NoneFeatureConfigura
     private static final int RADIUS_MIN = 10;
     private static final int RADIUS_MAX = 16;
 
-    public LostCavesSurfaceReplaceFeature(Codec<NoneFeatureConfiguration> codec) {
-        super(codec);
+    @Override
+    public MapCodec<? extends Feature> codec() {
+        return CODEC;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        BlockPos origin = context.origin();
-        long noiseSeed = context.level().getSeed() ^ NOISE_SEED_FLIP_MASK;
+    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
+        long noiseSeed = level.getSeed() ^ NOISE_SEED_FLIP_MASK;
         BlockPos.MutableBlockPos mutableBlockPos = new BlockPos.MutableBlockPos();
         List<Block> matches = ImmutableList.of(Blocks.STONE, Blocks.DEEPSLATE, BlockModule.LAYERED_ANCIENT_SANDSTONE.get());
 

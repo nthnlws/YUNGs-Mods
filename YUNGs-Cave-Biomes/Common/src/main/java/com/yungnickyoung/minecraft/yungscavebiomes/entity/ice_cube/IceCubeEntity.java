@@ -30,7 +30,7 @@ import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Blaze;
-import net.minecraft.world.entity.monster.MagmaCube;
+import net.minecraft.world.entity.monster.cubemob.MagmaCube;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -197,7 +197,7 @@ public class IceCubeEntity extends Monster {
     }
 
     @Override
-    protected void checkFallDamage(double $$0, boolean $$1, BlockState $$2, BlockPos $$3) {
+    protected void checkFallDamage(boolean $$1, BlockState $$2, BlockPos $$3) {
         // Ice Cubes don't take fall damage
     }
 
@@ -265,7 +265,7 @@ public class IceCubeEntity extends Monster {
     }
 
     protected SoundEvent getStepSound() {
-        return SoundEvents.GLASS_STEP;
+        return SoundEvents.GLASS.stepSound().orElseThrow().value();
     }
 
     public SoundEvent getJumpSound() {

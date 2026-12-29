@@ -6,9 +6,8 @@ import net.minecraft.util.valueproviders.FloatProvider;
 import net.minecraft.util.valueproviders.FloatProviders;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.util.valueproviders.IntProviders;
-import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
 
-public class LargeIceDripstoneConfiguration implements FeatureConfiguration {
+public class LargeIceDripstoneConfiguration {
     public static final Codec<LargeIceDripstoneConfiguration> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             (Codec.intRange(1, 512).fieldOf("floor_to_ceiling_search_range")).orElse(30).forGetter(largeDripstoneConfiguration -> largeDripstoneConfiguration.floorToCeilingSearchRange),
             (IntProviders.codec(1, 60).fieldOf("column_radius")).forGetter(largeDripstoneConfiguration -> largeDripstoneConfiguration.columnRadius),

@@ -1,3 +1,18 @@
+import com.yungnickyoung.build.YungBuildUtils
+
 plugins {
     id 'yung.loaderless'
+}
+
+repositories {
+    maven { url 'https://maven.minecraftforge.net/' }
+    maven { url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
+}
+
+dependencies {
+    def mcVer = YungBuildUtils.getMinecraftVersion(project)
+    def geckoVer = YungBuildUtils.getVersionString(project, 'geckolib')
+    def tbVer = YungBuildUtils.getVersionString(project, 'terrablender')
+    compileOnly "com.geckolib:geckolib-common-${mcVer}:${geckoVer}"
+    compileOnly "com.github.glitchfiend:TerraBlender-fabric:${mcVer}-${tbVer}"
 }

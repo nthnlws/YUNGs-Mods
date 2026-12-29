@@ -12,6 +12,8 @@ import net.minecraft.world.level.levelgen.structure.pools.FeaturePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElementType;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 
+import java.util.Optional;
+
 /**
  * Equivalent of vanilla {@link FeaturePoolElement} with additional support for max_count setting.
  * Deprecated. Use {@link YungJigsawFeatureElement} instead.
@@ -30,7 +32,7 @@ public class MaxCountFeaturePoolElement extends FeaturePoolElement implements IM
     protected final String name;
 
     public MaxCountFeaturePoolElement(Holder<PlacedFeature> feature, StructureTemplatePool.Projection projection, String name, int maxCount) {
-        super(feature, projection);
+        super(feature, projection, Optional.empty());
         this.maxCount = maxCount;
         this.name = name;
     }
@@ -50,6 +52,6 @@ public class MaxCountFeaturePoolElement extends FeaturePoolElement implements IM
     }
 
     public String toString() {
-        return "MaxCountFeature[" + this.name + "][" + BuiltInRegistries.FEATURE.getKey((((FeaturePoolElementAccessor)this).getFeature().value()).feature().value().feature()) + "][" + this.maxCount + "]";
+        return "MaxCountFeature[" + this.name + "][" + BuiltInRegistries.FEATURE_TYPE.getKey((((FeaturePoolElementAccessor)this).getFeature().value()).feature().value().codec()) + "][" + this.maxCount + "]";
     }
 }

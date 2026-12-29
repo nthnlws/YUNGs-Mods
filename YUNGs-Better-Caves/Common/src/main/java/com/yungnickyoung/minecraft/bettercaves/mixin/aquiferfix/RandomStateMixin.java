@@ -5,9 +5,10 @@ import com.yungnickyoung.minecraft.bettercaves.worldgen.liquidregion.LiquidRegio
 import com.yungnickyoung.minecraft.bettercaves.worldgen.liquidregion.LiquidRegionsController;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
+import net.minecraft.world.level.levelgen.NoiseRouter;
 import net.minecraft.world.level.levelgen.PositionalRandomFactory;
 import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.levelgen.VerticalAnchor;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
@@ -28,9 +29,11 @@ public class RandomStateMixin implements ILiquidRegionsProvider {
     private @Unique @Nullable LiquidRegions           liquidRegions;
 
     @Inject(method = "<init>", at = @At("TAIL"))
-    private void bettercaves$setLiquidRegions(final NoiseGeneratorSettings settings,
-                                              final HolderGetter<NormalNoise.NoiseParameters> noises,
+    private void bettercaves$setLiquidRegions(final HolderGetter<NormalNoise> noises,
                                               final long seed,
+                                              final boolean useLegacyRandom,
+                                              final NoiseRouter router,
+                                              final VerticalAnchor.Context verticalAnchors,
                                               final CallbackInfo ci) {
         var liquidRegionsSettings = LiquidRegionsController.getInstance().getSettings();
         if (liquidRegionsSettings != null) {

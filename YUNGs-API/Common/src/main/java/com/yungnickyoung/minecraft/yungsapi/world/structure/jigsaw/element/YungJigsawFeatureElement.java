@@ -10,7 +10,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.FrontAndTop;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Vec3i;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.data.worldgen.Pools;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
@@ -54,7 +54,6 @@ public class YungJigsawFeatureElement extends YungJigsawPoolElement {
             ).apply(builder, YungJigsawFeatureElement::new));
 
     private final Holder<PlacedFeature> feature;
-    private final CompoundTag defaultJigsawNBT;
 
     public YungJigsawFeatureElement(
             Holder<PlacedFeature> feature,
@@ -70,7 +69,6 @@ public class YungJigsawFeatureElement extends YungJigsawPoolElement {
     ) {
         super(projection, name, maxCount, minRequiredDepth, maxPossibleDepth, isPriority, ignoreBounds, condition, enhancedTerrainAdaptation);
         this.feature = feature;
-        this.defaultJigsawNBT = this.fillDefaultJigsawNBT();
     }
 
     /* OVERRIDES */
@@ -87,11 +85,16 @@ public class YungJigsawFeatureElement extends YungJigsawPoolElement {
             Rotation rotation,
             RandomSource randomSource
     ) {
-        return List.of(StructureTemplate.JigsawBlockInfo.of(
-                new StructureTemplate.StructureBlockInfo(
-                        blockPos,
-                        Blocks.JIGSAW.defaultBlockState().setValue(JigsawBlock.ORIENTATION, FrontAndTop.fromFrontAndTop(Direction.DOWN, Direction.SOUTH)),
-                        this.defaultJigsawNBT)));
+        return List.of(new StructureTemplate.JigsawBlockInfo(
+                blockPos,
+                Blocks.JIGSAW.defaultBlockState().setValue(JigsawBlock.ORIENTATION, FrontAndTop.fromFrontAndTop(Direction.DOWN, Direction.SOUTH)),
+                JigsawBlockEntity.JointType.ROLLABLE,
+                null,
+                Pools.EMPTY,
+                JigsawBlockEntity.EMPTY_ID,
+                0,
+                0
+        ));
     }
 
     @Override
@@ -114,16 +117,6 @@ public class YungJigsawFeatureElement extends YungJigsawPoolElement {
                          boolean replaceJigsaws
     ) {
         return this.feature.value().place(worldGenLevel, chunkGenerator, randomSource, pos);
-    }
-
-    private CompoundTag fillDefaultJigsawNBT() {
-        CompoundTag $$0 = new CompoundTag();
-        $$0.putString("name", "minecraft:bottom");
-        $$0.putString("final_state", "minecraft:air");
-        $$0.putString("pool", "minecraft:empty");
-        $$0.putString("target", "minecraft:empty");
-        $$0.putString("joint", JigsawBlockEntity.JointType.ROLLABLE.getSerializedName());
-        return $$0;
     }
 
     public StructurePoolElementType<?> getType() {

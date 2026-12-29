@@ -13,9 +13,11 @@ import it.unimi.dsi.fastutil.objects.ObjectListIterator;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.levelgen.Beardifier;
-import net.minecraft.world.level.levelgen.DensityFunction;
-import net.minecraft.world.level.levelgen.DensityFunctions;
 import net.minecraft.world.level.levelgen.NoiseChunk;
+import net.minecraft.world.level.levelgen.densityfunction.DensityBuffer;
+import net.minecraft.world.level.levelgen.densityfunction.DensitySampler;
+import net.minecraft.world.level.levelgen.densityfunction.DensityVolume;
+import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
@@ -30,7 +32,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(Beardifier.class)
 @NullMarked
-public abstract class BeardifierMixin implements EnhancedBeardifierData, DensityFunctions.BeardifierOrMarker {
+public abstract class BeardifierMixin implements EnhancedBeardifierData, DensitySampler {
     @Unique
     private @Nullable ObjectList<EnhancedJigsawJunction> enhancedJunctions;
 
@@ -45,20 +47,33 @@ public abstract class BeardifierMixin implements EnhancedBeardifierData, Density
         return EnhancedBeardifierHelper.forStructuresInChunk(structureManager, chunkPos, original.call(structureManager, chunkPos));
     }
 
-    @Inject(method = "fillArray", at = @At(value = "INVOKE", target = "Ljava/util/Arrays;fill([DD)V"), cancellable = true)
-    private void yungsapi_fillArray(final double[] output, final DensityFunction.ContextProvider contextProvider, final CallbackInfo ci) {
+    @Inject(method = "sampleVolume", at = @At("RETURN"))
+    private void yungsapi_sampleVolume(final SamplerContext context, final DensityBuffer outputBuffer, final DensityVolume volume, final CallbackInfo ci) {
         if (this.enhancedPieces != null && this.enhancedJunctions != null
             && (!this.enhancedPieces.isEmpty() || !this.enhancedJunctions.isEmpty())) {
-            DensityFunctions.BeardifierOrMarker.super.fillArray(output, contextProvider);
-            ci.cancel();
+            for (int x = 0; x < volume.sizeX(); x++) {
+                int blockX = volume.blockX(x);
+                for (int z = 0; z < volume.sizeZ(); z++) {
+                    int blockZ = volume.blockZ(z);
+                    for (int y = 0; y < volume.sizeY(); y++) {
+                        int index = volume.indexUnchecked(x, y, z);
+                        int blockY = volume.blockY(y);
+                        double density = outputBuffer.get(index);
+                        double newDensity = EnhancedBeardifierHelper.computeDensity(blockX, blockY, blockZ, density, this);
+                        if (newDensity != density) {
+                            outputBuffer.set(index, (float) newDensity);
+                        }
+                    }
+                }
+            }
         }
     }
 
-    @Inject(method = "compute", at = @At("RETURN"), cancellable = true)
-    public void yungsapi_calculateDensity(DensityFunction.FunctionContext ctx, CallbackInfoReturnable<Double> cir) {
+    @Inject(method = "sampleValue", at = @At("RETURN"), cancellable = true)
+    public void yungsapi_calculateDensity(SamplerContext context, int blockX, int blockY, int blockZ, CallbackInfoReturnable<Float> cir) {
         double density = cir.getReturnValue();
-        double newDensity = EnhancedBeardifierHelper.computeDensity(ctx, density, this);
-        cir.setReturnValue(newDensity);
+        double newDensity = EnhancedBeardifierHelper.computeDensity(blockX, blockY, blockZ, density, this);
+        cir.setReturnValue((float) newDensity);
     }
 
     @Override
