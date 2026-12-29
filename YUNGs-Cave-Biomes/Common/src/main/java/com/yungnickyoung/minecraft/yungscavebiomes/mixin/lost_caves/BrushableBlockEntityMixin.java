@@ -14,7 +14,7 @@ import java.lang.classfile.Opcode;
 public class BrushableBlockEntityMixin {
     @WrapOperation(method = "<init>", at = @At(value = "FIELD",
             opcode = 178, // getstatic
-            target = "Lnet/minecraft/world/level/block/entity/BlockEntityType;BRUSHABLE_BLOCK:Lnet/minecraft/world/level/block/entity/BlockEntityType;"))
+            target = "Lnet/minecraft/world/level/block/entity/BlockEntityTypes;BRUSHABLE_BLOCK:Lnet/minecraft/world/level/block/entity/BlockEntityType;"))
     private static BlockEntityType<BrushableBlockEntity> yungscavebiomes_allowCustomType(
             final Operation<BlockEntityType<BrushableBlockEntity>> original) {
         return SuspiciousAncientSandBlock.BRUSHABLE_BE_TYPE.orElse(original.call());

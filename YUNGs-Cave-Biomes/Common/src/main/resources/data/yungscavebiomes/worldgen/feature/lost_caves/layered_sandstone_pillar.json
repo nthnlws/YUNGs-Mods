@@ -1,0 +1,6 @@
+{
+  "type": "yungscavebiomes:pillar_rock",
+  "to_place": {
+    "id": "yungscavebiomes:layered_ancient_sandstone"
+  }
+}

@@ -17,98 +17,60 @@
       "dripstoneDecorations": false
     },
     "blockStates": {
-      "mainBlockState": {
-        "Name": "minecraft:packed_ice"
-      },
-      "supportBlockState": {
-        "Name": "minecraft:packed_ice"
-      },
-      "slabBlockState": {
-        "Name": "minecraft:packed_ice"
-      },
-      "gravelBlockState": {
-        "Name": "minecraft:snow_block"
-      },
-      "stoneWallBlockState": {
-        "Name": "minecraft:packed_ice"
-      },
-      "stoneSlabBlockState": {
-        "Name": "minecraft:packed_ice"
-      },
-      "trapdoorBlockState": {
-        "Name": "minecraft:spruce_trapdoor"
-      },
-      "smallLegBlockState": {
-        "Name": "minecraft:packed_ice"
-      }
+      "mainBlockState": "minecraft:packed_ice",
+      "supportBlockState": "minecraft:packed_ice",
+      "slabBlockState": "minecraft:packed_ice",
+      "gravelBlockState": "minecraft:snow_block",
+      "stoneWallBlockState": "minecraft:packed_ice",
+      "stoneSlabBlockState": "minecraft:packed_ice",
+      "trapdoorBlockState": "minecraft:spruce_trapdoor",
+      "smallLegBlockState": "minecraft:packed_ice"
     },
     "blockStateRandomizers": {
       "mainRandomizer": {
-        "defaultBlockState": {
-          "Name": "minecraft:packed_ice"
-        },
+        "defaultBlockState": "minecraft:packed_ice",
         "entries": [
           {
-            "blockState": {
-              "Name": "minecraft:snow_block"
-            },
+            "blockState": "minecraft:snow_block",
             "probability": 0.1
           },
           {
-            "blockState": {
-              "Name": "minecraft:blue_ice"
-            },
+            "blockState": "minecraft:blue_ice",
             "probability": 0.4
           },
           {
-            "blockState": {
-              "Name": "minecraft:cave_air"
-            },
+            "blockState": "minecraft:cave_air",
             "probability": 0.1
           }
         ]
       },
       "floorRandomizer": {
-        "defaultBlockState": {
-          "Name": "minecraft:packed_ice"
-        },
+        "defaultBlockState": "minecraft:packed_ice",
         "entries": [
           {
-            "blockState": {
-              "Name": "minecraft:snow_block"
-            },
+            "blockState": "minecraft:snow_block",
             "probability": 0.1
           },
           {
-            "blockState": {
-              "Name": "minecraft:blue_ice"
-            },
+            "blockState": "minecraft:blue_ice",
             "probability": 0.2
           }
         ]
       },
       "brickRandomizer": {
-        "defaultBlockState": {
-          "Name": "minecraft:packed_ice"
-        },
+        "defaultBlockState": "minecraft:packed_ice",
         "entries": [
           {
-            "blockState": {
-              "Name": "minecraft:blue_ice"
-            },
+            "blockState": "minecraft:blue_ice",
             "probability": 0.5
           }
         ]
       },
       "legRandomizer": {
-        "defaultBlockState": {
-          "Name": "minecraft:packed_ice"
-        },
+        "defaultBlockState": "minecraft:packed_ice",
         "entries": [
           {
-            "blockState": {
-              "Name": "minecraft:blue_ice"
-            },
+            "blockState": "minecraft:blue_ice",
             "probability": 0.5
           }
         ]

@@ -10,11 +10,9 @@
           "name": "yungscavebiomes:prickly_peach_cactus"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ]
 }

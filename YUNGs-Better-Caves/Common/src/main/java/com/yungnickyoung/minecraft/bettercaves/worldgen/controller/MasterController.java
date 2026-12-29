@@ -12,6 +12,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.CarverOutput;
 import net.minecraft.world.level.chunk.CarvingMask;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.Aquifer;
@@ -29,6 +30,22 @@ public class MasterController {
     private final List<CaveLayer> caveLayers = new ArrayList<>();
     private final List<CavernLayer> cavernLayers = new ArrayList<>();
     private final Set<ChunkPos> carvedChunkCache = new HashSet<>();
+
+    public MasterController(long seed, int liquidAltitude, BetterCavesWorldCarverConfig config) {
+        this.serverLevel = null;
+        this.config = config;
+        config.caveLayers.forEach(caveLayerSettings -> this.caveLayers.add(
+                new CaveLayer(seed, liquidAltitude, config, caveLayerSettings)));
+        config.cavernLayers.forEach(cavernLayerSettings -> this.cavernLayers.add(
+                new CavernLayer(seed, liquidAltitude, config, cavernLayerSettings)));
+        BetterCavesCommon.LOGGER.debug("MASTER CONTROLLER INITIALIZED (CarverOutput mode, seed={})", seed);
+    }
+
+    public boolean carveToOutput(ChunkPos chunkPos, CarverOutput output) {
+        caveLayers.forEach(caveLayer -> caveLayer.carveChunkToOutput(chunkPos, output));
+        cavernLayers.forEach(cavernLayer -> cavernLayer.carveChunkToOutput(chunkPos, output));
+        return true;
+    }
 
     public MasterController(ServerLevel serverLevel, BetterCavesWorldCarverConfig config) {
         this.serverLevel = serverLevel;

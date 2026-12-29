@@ -18,7 +18,9 @@
     "frost_potion": {
       "trigger": "minecraft:brewed_potion",
       "conditions": {
-        "potion": "yungscavebiomes:frost"
+        "potion": {
+          "potions": "yungscavebiomes:frost"
+        }
       }
     }
   },

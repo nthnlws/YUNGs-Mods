@@ -57,8 +57,6 @@ public abstract class EndergeticExpansionMixins extends Level {
                                                             final ServerLevelData levelData,
                                                             final ResourceKey<Level> dimension,
                                                             final LevelStem levelStem,
-                                                            final boolean isDebug,
-                                                            final long biomeZoomSeed,
                                                             final List<CustomSpawner> customSpawners,
                                                             final boolean tickTime,
                                                             CallbackInfo ci) {

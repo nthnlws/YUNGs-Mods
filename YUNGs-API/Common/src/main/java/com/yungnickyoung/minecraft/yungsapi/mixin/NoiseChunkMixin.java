@@ -58,10 +58,10 @@ public abstract class NoiseChunkMixin implements AquiferOverrideMaskSupplier {
             method = "prepareColumn",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/world/level/levelgen/Aquifer;computeSubstance(IIIF)Lnet/minecraft/world/level/block/state/BlockState;"
+                    target = "Lnet/minecraft/world/level/levelgen/Aquifer;computeSubstance(IIID)Lnet/minecraft/world/level/block/state/BlockState;"
             )
     )
-    private BlockState yungsapi_dontFillMarkedPositions(Aquifer instance, int blockX, int blockY, int blockZ, float density, Operation<BlockState> original) {
+    private BlockState yungsapi_dontFillMarkedPositions(Aquifer instance, int blockX, int blockY, int blockZ, double density, Operation<BlockState> original) {
         BlockState retVal = original.call(instance, blockX, blockY, blockZ, density);
         if (retVal != null && (retVal.is(Blocks.WATER) || retVal.is(Blocks.LAVA))) {
             int height = this.volume.sizeY();

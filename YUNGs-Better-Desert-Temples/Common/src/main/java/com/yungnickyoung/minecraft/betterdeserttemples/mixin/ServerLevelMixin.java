@@ -44,8 +44,6 @@ public abstract class ServerLevelMixin extends Level implements ITempleStateCach
                                                               final ServerLevelData levelData,
                                                               final ResourceKey<Level> dimension,
                                                               final LevelStem levelStem,
-                                                              final boolean isDebug,
-                                                              final long biomeZoomSeed,
                                                               final List<CustomSpawner> customSpawners,
                                                               final boolean tickTime,
                                                               final CallbackInfo ci) {

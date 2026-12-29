@@ -4,7 +4,6 @@ import com.yungnickyoung.minecraft.yungsapi.api.autoregister.AutoRegisterItem;
 import com.yungnickyoung.minecraft.yungscavebiomes.YungsCaveBiomesCommon;
 import com.yungnickyoung.minecraft.yungscavebiomes.module.BlockModule;
 import com.yungnickyoung.minecraft.yungscavebiomes.module.DecoratedPotPatternsModule;
-import com.yungnickyoung.minecraft.yungscavebiomes.module.DecoratedPotPatternsModuleNeoForge;
 import com.yungnickyoung.minecraft.yungscavebiomes.module.EntityTypeModule;
 import com.yungnickyoung.minecraft.yungscavebiomes.network.payload.IcicleShatterS2CPayload;
 import com.yungnickyoung.minecraft.yungscavebiomes.network.payload.SandstormSyncS2CPayload;
@@ -112,10 +111,7 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
     public ResourceKey<DecoratedPotPattern> registerDecoratedPotPattern(String name, ResourceKey<Item> potterySherdItem) {
         Identifier resourceLocation = YungsCaveBiomesCommon.id(name);
 
-        // Register
-        DecoratedPotPatternsModuleNeoForge.queueForRegistration(resourceLocation);
-
-        // Add the resource key and item to relevant data structures
+        // NOTE: In MC 26.4+, DECORATED_POT_PATTERN is a data-driven dynamic registry; patterns are provided via datapack JSON.
         ResourceKey<DecoratedPotPattern> resourceKey = ResourceKey.create(Registries.DECORATED_POT_PATTERN, resourceLocation);
         DecoratedPotPatternsModule.ALL_PATTERNS.add(resourceKey);
         DecoratedPotPatternsModule.RESOURCE_KEY_BY_ITEM.put(potterySherdItem, resourceKey);

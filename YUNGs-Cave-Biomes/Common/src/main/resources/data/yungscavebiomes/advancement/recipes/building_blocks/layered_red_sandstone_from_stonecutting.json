@@ -21,7 +21,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "yungscavebiomes:layered_red_sandstone_from_stonecutting"
+        "recipes": "yungscavebiomes:layered_red_sandstone_from_stonecutting"
       }
     }
   },

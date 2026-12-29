@@ -8,6 +8,7 @@ import com.yungnickyoung.minecraft.yungsapi.noise.FastNoise;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.CarverOutput;
 import net.minecraft.world.level.chunk.CarvingMask;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.Aquifer;
@@ -44,6 +45,19 @@ public class CaveCarver extends AbstractCarver {
         List<AbstractCarver> carvers = new ArrayList<>();
         layerSettings.carvers().forEach(carverSettings -> {
             carvers.add(new Builder(serverLevel)
+                    .fromConfig(config, carverSettings)
+                    .build());
+        });
+        return carvers;
+    }
+
+    public static List<AbstractCarver> createCarversFromConfig(long seed,
+                                                               int liquidAltitude,
+                                                               BetterCavesWorldCarverConfig config,
+                                                               BetterCavesWorldCarverConfig.CaveLayerSettings layerSettings) {
+        List<AbstractCarver> carvers = new ArrayList<>();
+        layerSettings.carvers().forEach(carverSettings -> {
+            carvers.add(new Builder(seed, liquidAltitude)
                     .fromConfig(config, carverSettings)
                     .build());
         });
@@ -227,6 +241,35 @@ public class CaveCarver extends AbstractCarver {
         return this.topY;
     }
 
+    public void carveColumnToOutput(ColPos colPos, int topY, double[][] noiseColumn, CarverOutput output) {
+        int clampedTop = Math.min(topY, output.maxY());
+        int clampedBottom = Math.max(bottomY, output.minY());
+        if (clampedTop < clampedBottom) return;
+
+        int transitionBoundary = topY - surfaceCutoff;
+        Map<Integer, Float> thresholds = generateThresholds(topY, bottomY, transitionBoundary);
+        if (this.enableYAdjust) {
+            preprocessCaveNoiseCol(noiseColumn, topY, bottomY, thresholds, settings.getNumGens());
+        }
+
+        int localX = colPos.getX() & 0xF;
+        int localZ = colPos.getZ() & 0xF;
+        for (int y = clampedTop; y >= clampedBottom; y--) {
+            double[] noiseBlock = noiseColumn[y - bottomY];
+            boolean digBlock = true;
+            float threshold = thresholds.get(y);
+            for (double noise : noiseBlock) {
+                if (noise < threshold) {
+                    digBlock = false;
+                    break;
+                }
+            }
+            if (digBlock) {
+                output.carve(localX, y, localZ);
+            }
+        }
+    }
+
     public static class Builder {
         private final CarverSettings settings;
         private int surfaceCutoff;
@@ -238,6 +281,10 @@ public class CaveCarver extends AbstractCarver {
 
         public Builder(ServerLevel serverLevel) {
             settings = new CarverSettings(serverLevel);
+        }
+
+        public Builder(long seed, int liquidAltitude) {
+            settings = new CarverSettings(seed, liquidAltitude);
         }
 
         public CaveCarver build() {

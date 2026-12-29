@@ -21,7 +21,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "yungscavebiomes:ancient_sandstone_wall"
+        "recipes": "yungscavebiomes:ancient_sandstone_wall"
       }
     }
   },

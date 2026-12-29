@@ -17,25 +17,16 @@
     },
     {
       "processor_type": "betterfortresses:pillar_processor",
-      "target_block": {
-        "Name": "minecraft:orange_terracotta"
-      },
+      "target_block": "minecraft:orange_terracotta",
       "target_block_output": {
-        "defaultBlockState": {
-          "Name": "minecraft:red_nether_bricks"
-        },
-        "entries": [
-        ]
+        "defaultBlockState": "minecraft:red_nether_bricks",
+        "entries": []
       },
       "pillar_states": {
-        "defaultBlockState": {
-          "Name": "minecraft:nether_bricks"
-        },
+        "defaultBlockState": "minecraft:nether_bricks",
         "entries": [
           {
-            "blockState": {
-              "Name": "minecraft:magma_block"
-            },
+            "blockState": "minecraft:magma_block",
             "probability": 0.5,
             "condition": {
               "type": "yungsapi:altitude",
@@ -43,9 +34,7 @@
             }
           },
           {
-            "blockState": {
-              "Name": "minecraft:cracked_nether_bricks"
-            },
+            "blockState": "minecraft:cracked_nether_bricks",
             "probability": 0.4,
             "condition": {
               "type": "yungsapi:altitude",
@@ -57,25 +46,16 @@
     },
     {
       "processor_type": "betterfortresses:pillar_processor",
-      "target_block": {
-        "Name": "minecraft:yellow_terracotta"
-      },
+      "target_block": "minecraft:yellow_terracotta",
       "target_block_output": {
-        "defaultBlockState": {
-          "Name": "minecraft:nether_bricks"
-        },
-        "entries": [
-        ]
+        "defaultBlockState": "minecraft:nether_bricks",
+        "entries": []
       },
       "pillar_states": {
-        "defaultBlockState": {
-          "Name": "minecraft:nether_bricks"
-        },
+        "defaultBlockState": "minecraft:nether_bricks",
         "entries": [
           {
-            "blockState": {
-              "Name": "minecraft:magma_block"
-            },
+            "blockState": "minecraft:magma_block",
             "probability": 0.5,
             "condition": {
               "type": "yungsapi:altitude",
@@ -83,9 +63,7 @@
             }
           },
           {
-            "blockState": {
-              "Name": "minecraft:cracked_nether_bricks"
-            },
+            "blockState": "minecraft:cracked_nether_bricks",
             "probability": 0.4,
             "condition": {
               "type": "yungsapi:altitude",
@@ -97,31 +75,21 @@
     },
     {
       "processor_type": "betterfortresses:pillar_processor",
-      "target_block": {
-        "Name": "minecraft:orange_wool"
-      },
+      "target_block": "minecraft:orange_wool",
       "target_block_output": {
-        "defaultBlockState": {
-          "Name": "minecraft:nether_bricks"
-        },
+        "defaultBlockState": "minecraft:nether_bricks",
         "entries": [
           {
-            "blockState": {
-              "Name": "minecraft:magma_block"
-            },
+            "blockState": "minecraft:magma_block",
             "probability": 0.75
           }
         ]
       },
       "pillar_states": {
-        "defaultBlockState": {
-          "Name": "minecraft:nether_bricks"
-        },
+        "defaultBlockState": "minecraft:nether_bricks",
         "entries": [
           {
-            "blockState": {
-              "Name": "minecraft:cracked_nether_bricks"
-            },
+            "blockState": "minecraft:cracked_nether_bricks",
             "probability": 0.4
           }
         ]
@@ -129,31 +97,21 @@
     },
     {
       "processor_type": "betterfortresses:pillar_processor",
-      "target_block": {
-        "Name": "minecraft:orange_concrete"
-      },
+      "target_block": "minecraft:orange_concrete",
       "target_block_output": {
-        "defaultBlockState": {
-          "Name": "minecraft:nether_bricks"
-        },
+        "defaultBlockState": "minecraft:nether_bricks",
         "entries": [
           {
-            "blockState": {
-              "Name": "minecraft:magma_block"
-            },
+            "blockState": "minecraft:magma_block",
             "probability": 0.75
           }
         ]
       },
       "pillar_states": {
-        "defaultBlockState": {
-          "Name": "minecraft:nether_bricks"
-        },
+        "defaultBlockState": "minecraft:nether_bricks",
         "entries": [
           {
-            "blockState": {
-              "Name": "minecraft:cracked_nether_bricks"
-            },
+            "blockState": "minecraft:cracked_nether_bricks",
             "probability": 0.4
           }
         ]
@@ -161,12 +119,8 @@
     },
     {
       "processor_type": "betterfortresses:liquid_block_processor",
-      "target_block": {
-        "Name": "minecraft:diorite"
-      },
-      "target_block_output": {
-        "Name": "minecraft:lava"
-      }
+      "target_block": "minecraft:diorite",
+      "target_block_output": "minecraft:lava"
     },
     {
       "processor_type": "minecraft:rule",
@@ -180,9 +134,7 @@
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
           },
-          "output_state": {
-            "Name": "minecraft:obsidian"
-          }
+          "output_state": "minecraft:obsidian"
         },
         {
           "input_predicate": {
@@ -192,9 +144,7 @@
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
           },
-          "output_state": {
-            "Name": "minecraft:crying_obsidian"
-          }
+          "output_state": "minecraft:crying_obsidian"
         },
         {
           "input_predicate": {
@@ -204,9 +154,7 @@
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
           },
-          "output_state": {
-            "Name": "minecraft:tnt"
-          }
+          "output_state": "minecraft:tnt"
         },
         {
           "input_predicate": {
@@ -217,9 +165,7 @@
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
           },
-          "output_state": {
-            "Name": "minecraft:cracked_nether_bricks"
-          }
+          "output_state": "minecraft:cracked_nether_bricks"
         }
       ]
     }

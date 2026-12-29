@@ -21,72 +21,72 @@
     "in_better_monster_room": {
       "trigger": "minecraft:location",
       "conditions": {
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "location": {
-                "structures": "betterdungeons:small_dungeon"
-              }
+        "player": {
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "betterdungeons:small_dungeon"
             }
-          }
-        ]
+          },
+          "type": "minecraft:entity_properties"
+        }
       }
     },
     "in_better_zombie_dungeon": {
       "trigger": "minecraft:location",
       "conditions": {
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "location": {
-                "structures": "betterdungeons:zombie_dungeon"
-              }
+        "player": {
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "betterdungeons:zombie_dungeon"
             }
-          }
-        ]
+          },
+          "type": "minecraft:entity_properties"
+        }
       }
     },
     "in_better_skeleton_dungeon": {
       "trigger": "minecraft:location",
       "conditions": {
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "location": {
-                "structures": "betterdungeons:skeleton_dungeon"
-              }
+        "player": {
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "betterdungeons:skeleton_dungeon"
             }
-          }
-        ]
+          },
+          "type": "minecraft:entity_properties"
+        }
       }
     },
     "in_better_spider_dungeon": {
       "trigger": "minecraft:location",
       "conditions": {
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "location": {
-                "structures": "betterdungeons:spider_dungeon"
-              }
+        "player": {
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "betterdungeons:spider_dungeon"
             }
-          }
-        ]
+          },
+          "type": "minecraft:entity_properties"
+        }
       }
     }
   },
   "requirements": [
-    ["in_better_monster_room"],
-    ["in_better_zombie_dungeon"],
-    ["in_better_skeleton_dungeon"],
-    ["in_better_spider_dungeon"]
+    [
+      "in_better_monster_room"
+    ],
+    [
+      "in_better_zombie_dungeon"
+    ],
+    [
+      "in_better_skeleton_dungeon"
+    ],
+    [
+      "in_better_spider_dungeon"
+    ]
   ]
 }

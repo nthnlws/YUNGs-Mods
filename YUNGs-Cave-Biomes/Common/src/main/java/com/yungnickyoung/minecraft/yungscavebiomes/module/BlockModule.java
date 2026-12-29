@@ -27,6 +27,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 import static com.yungnickyoung.minecraft.yungscavebiomes.YungsCaveBiomesCommon.id;
 
@@ -237,7 +238,7 @@ public class BlockModule {
                     .pushReaction(PushReaction.POPPED)
                     .strength(0.4f)
                     .setId(ResourceKey.create(Registries.BLOCK, id("prickly_peach_cactus")))))
-            .withItem(() -> new Item.Properties().useBlockDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, id("prickly_peach_cactus"))));
+            .withItem(() -> new Item.Properties().useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM).setId(ResourceKey.create(Registries.ITEM, id("prickly_peach_cactus"))));
 
     @AutoRegister("potted_prickly_peach_cactus")
     public static final AutoRegisterBlock POTTED_PRICKLY_PEACH_CACTUS = AutoRegisterBlock.of(() -> Services.PLATFORM.getPottedPricklyPeachCactusBlock());
@@ -252,7 +253,7 @@ public class BlockModule {
                     .pushReaction(PushReaction.POPPED)
                     .sound(BlockSoundSets.WEEPING_VINES)
                     .setId(ResourceKey.create(Registries.BLOCK, id("prickly_vines")))))
-            .withItem(() -> new Item.Properties().useBlockDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, id("prickly_vines"))));
+            .withItem(() -> new Item.Properties().useBlockDescriptionPrefix().compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM).setId(ResourceKey.create(Registries.ITEM, id("prickly_vines"))));
 
     @AutoRegister("prickly_vines_plant")
     public static final AutoRegisterBlock PRICKLY_VINES_PLANT = AutoRegisterBlock.of(() -> new PricklyVinesPlantBlock(BlockBehaviour.Properties

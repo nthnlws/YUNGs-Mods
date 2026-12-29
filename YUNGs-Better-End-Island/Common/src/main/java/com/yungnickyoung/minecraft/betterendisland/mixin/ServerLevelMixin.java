@@ -59,7 +59,7 @@ public abstract class ServerLevelMixin extends Level {
     public abstract SavedDataStorage getDataStorage();
 
     @Inject(method = "<init>", at = @At("RETURN"))
-    private void betterendisland_attachExtraData1(MinecraftServer server, Executor executor, LevelStorageSource.LevelStorageAccess levelStorage, ServerLevelData levelData, ResourceKey<Level> dimension, LevelStem levelStem, boolean isDebug, long biomeZoomSeed, List<CustomSpawner> customSpawners, boolean tickTime, CallbackInfo ci) {
+    private void betterendisland_attachExtraData1(MinecraftServer server, Executor executor, LevelStorageSource.LevelStorageAccess levelStorage, ServerLevelData levelData, ResourceKey<Level> dimension, LevelStem levelStem, List<CustomSpawner> customSpawners, boolean tickTime, CallbackInfo ci) {
         if (this.dragonFight != null) {
             WorldGenSettings worldGenSettings = server.getWorldGenSettings();
             WorldOptions options = worldGenSettings.options();

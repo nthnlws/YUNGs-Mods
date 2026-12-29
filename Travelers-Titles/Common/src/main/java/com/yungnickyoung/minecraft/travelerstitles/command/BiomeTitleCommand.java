@@ -9,6 +9,7 @@ import net.minecraft.server.permissions.Permissions;
 import net.minecraft.util.Util;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.ResourceOrTagArgument;
 import net.minecraft.core.registries.Registries;
@@ -26,7 +27,7 @@ public class BiomeTitleCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext context, Commands.CommandSelection environment) {
         dispatcher.register(Commands.literal("biometitle")
-                .requires((source) -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(Commands.argument("biome", ResourceOrTagArgument.resourceOrTag(Registries.BIOME))
                         .executes((ctx) -> displayTitle(ctx.getSource(), ResourceOrTagArgument.getResourceOrTag(ctx, "biome", Registries.BIOME)))));
     }

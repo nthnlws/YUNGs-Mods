@@ -36,6 +36,11 @@ public class CarverSettings {
         }
     }
 
+    public CarverSettings(long seed, int liquidAltitude) {
+        this.seed = seed;
+        this.liquidAltitude = liquidAltitude;
+    }
+
     public long getSeed() {
         return seed;
     }

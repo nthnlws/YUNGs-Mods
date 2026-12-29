@@ -45,7 +45,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "yungscavebiomes:ancient_sandstone_stairs"
+        "recipes": "yungscavebiomes:ancient_sandstone_stairs"
       }
     }
   },

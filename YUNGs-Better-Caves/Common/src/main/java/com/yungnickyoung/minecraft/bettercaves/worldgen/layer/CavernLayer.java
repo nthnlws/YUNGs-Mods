@@ -12,8 +12,10 @@ import com.yungnickyoung.minecraft.yungsapi.noise.FastNoise;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.CarverOutput;
 import net.minecraft.world.level.chunk.CarvingMask;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.Aquifer;
@@ -35,6 +37,11 @@ public class CavernLayer {
 
     public CavernLayer(ServerLevel serverLevel, BetterCavesWorldCarverConfig config,
                        BetterCavesWorldCarverConfig.CavernLayerSettings layerSettings) {
+        this(serverLevel.getSeed(), serverLevel.getMinY() + 10, config, layerSettings);
+    }
+
+    public CavernLayer(long seed, int liquidAltitude, BetterCavesWorldCarverConfig config,
+                       BetterCavesWorldCarverConfig.CavernLayerSettings layerSettings) {
         this.config = config;
         this.isDebugViewEnabled = config.debugSettings.enabled();
         this.isOverrideSurfaceDetectionEnabled = config.misc.overrideSurfaceDetection();
@@ -42,11 +49,11 @@ public class CavernLayer {
         // Configure cavern region sampler, which determines what type of cavern should be carved in any given region
         double cavernRegionSize = layerSettings.cavernRegionSizeFrequency();
         this.cavernRegionSampler = new FastNoise();
-        this.cavernRegionSampler.SetSeed((int) serverLevel.getSeed() + 333);
+        this.cavernRegionSampler.SetSeed((int) seed + 333);
         this.cavernRegionSampler.SetFrequency((float) cavernRegionSize);
 
         // Initialize all carvers using config options
-        List<AbstractCarver> carvers = CavernCarver.createCarversFromConfig(serverLevel, config, layerSettings);
+        List<AbstractCarver> carvers = CavernCarver.createCarversFromConfig(seed, liquidAltitude, config, layerSettings);
 
         float spawnChance = (float) (layerSettings.cavernSpawnChance() / 100f);
         int totalSpawnWeight = carvers.stream().map(AbstractCarver::getSpawnWeight).reduce(0, Integer::sum);
@@ -77,6 +84,52 @@ public class CavernLayer {
 
             BetterCavesCommon.LOGGER.debug("    --> RANGE PERCENT LENGTH WANTED: {}", rangeCDFPercent);
             BetterCavesCommon.LOGGER.debug("    --> RANGE FOUND: {}", range);
+        }
+    }
+
+    public void carveChunkToOutput(ChunkPos chunkPos, CarverOutput output) {
+        if (this.noiseRanges.isEmpty()) return;
+
+        for (int subX = 0; subX < 16 / BCConstants.SUB_CHUNK_SIZE; subX++) {
+            for (int subZ = 0; subZ < 16 / BCConstants.SUB_CHUNK_SIZE; subZ++) {
+                int localSubStartX = subX * BCConstants.SUB_CHUNK_SIZE;
+                int localSubStartZ = subZ * BCConstants.SUB_CHUNK_SIZE;
+                int localSubEndX = localSubStartX + BCConstants.SUB_CHUNK_SIZE - 1;
+                int localSubEndZ = localSubStartZ + BCConstants.SUB_CHUNK_SIZE - 1;
+                BlockPos startPos = new BlockPos(chunkPos.x() * 16 + localSubStartX, 1, chunkPos.z() * 16 + localSubStartZ);
+                BlockPos endPos = new BlockPos(chunkPos.x() * 16 + localSubEndX, 1, chunkPos.z() * 16 + localSubEndZ);
+
+                int maxHeight = Integer.MIN_VALUE;
+                for (CarverNoiseRange range : this.noiseRanges) {
+                    maxHeight = Math.max(maxHeight, range.getCarver().getTopY());
+                }
+
+                Map<CarverNoiseRange, double[][][][]> noiseCubes = new HashMap<>();
+                for (CarverNoiseRange range : this.noiseRanges) {
+                    double[][][][] noiseCube = range.getCarver().getNoiseGen().interpolateNoiseCube(
+                            startPos, endPos, range.getCarver().getBottomY(), maxHeight);
+                    noiseCubes.put(range, noiseCube);
+                }
+
+                for (int offsetX = 0; offsetX < BCConstants.SUB_CHUNK_SIZE; offsetX++) {
+                    for (int offsetZ = 0; offsetZ < BCConstants.SUB_CHUNK_SIZE; offsetZ++) {
+                        int localX = localSubStartX + offsetX;
+                        int localZ = localSubStartZ + offsetZ;
+                        ColPos colPos = new ColPos(chunkPos.x() * 16 + localX, chunkPos.z() * 16 + localZ);
+                        float cavernRegionNoise = this.cavernRegionSampler.GetNoise(colPos.getX(), colPos.getZ());
+
+                        for (CarverNoiseRange range : this.noiseRanges) {
+                            if (!range.contains(cavernRegionNoise)) continue;
+
+                            int topY = range.getCarver().getTopY();
+                            float smoothAmp = range.getSmoothAmp(cavernRegionNoise);
+                            double[][] noiseColumn = noiseCubes.get(range)[offsetX][offsetZ];
+                            ((CavernCarver) range.getCarver()).carveColumnToOutput(colPos, topY, smoothAmp, noiseColumn, output);
+                            break;
+                        }
+                    }
+                }
+            }
         }
     }
 

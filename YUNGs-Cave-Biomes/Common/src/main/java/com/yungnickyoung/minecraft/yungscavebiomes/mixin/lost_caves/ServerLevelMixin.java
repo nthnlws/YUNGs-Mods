@@ -49,7 +49,7 @@ public abstract class ServerLevelMixin extends Level implements ISandstormServer
     }
 
     @Inject(method = "<init>", at = @At("TAIL"))
-    private void yungscavebiomes_initSandstorm(final MinecraftServer server, final Executor executor, final LevelStorageSource.LevelStorageAccess levelStorage, final ServerLevelData levelData, final ResourceKey dimension, final LevelStem levelStem, final boolean isDebug, final long biomeZoomSeed, final List customSpawners, final boolean tickTime, final CallbackInfo ci) {
+    private void yungscavebiomes_initSandstorm(final MinecraftServer server, final Executor executor, final LevelStorageSource.LevelStorageAccess levelStorage, final ServerLevelData levelData, final ResourceKey dimension, final LevelStem levelStem, final List customSpawners, final boolean tickTime, final CallbackInfo ci) {
         this.sandstormServerData = this.getDataStorage().computeIfAbsent(SandstormServerData.TYPE);
     }
 

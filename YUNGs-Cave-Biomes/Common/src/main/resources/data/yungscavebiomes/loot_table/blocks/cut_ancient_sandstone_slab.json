@@ -10,11 +10,9 @@
           "name": "yungscavebiomes:cut_ancient_sandstone_slab"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ]
 }

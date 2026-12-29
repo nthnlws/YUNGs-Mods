@@ -99,7 +99,7 @@ public class FabricPlatformHelper implements IPlatformHelper {
     public ResourceKey<DecoratedPotPattern> registerDecoratedPotPattern(String name, ResourceKey<Item> potterySherdItem) {
         Identifier resourceLocation = id(name);
 
-        // NOTE: In MC 26.4+, DECORATED_POT_PATTERN is a data-driven dynamic registry; patterns must be provided via datapack JSON.
+        // NOTE: In MC 26.4+, DECORATED_POT_PATTERN is a data-driven dynamic registry; patterns are provided via datapack JSON.
         ResourceKey<DecoratedPotPattern> resourceKey = ResourceKey.create(Registries.DECORATED_POT_PATTERN, resourceLocation);
 
         // Add the resource key and item to relevant data structures

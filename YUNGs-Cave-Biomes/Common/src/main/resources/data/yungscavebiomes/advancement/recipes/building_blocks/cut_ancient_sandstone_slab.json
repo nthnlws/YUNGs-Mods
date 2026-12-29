@@ -21,7 +21,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "yungscavebiomes:cut_ancient_sandstone_slab"
+        "recipes": "yungscavebiomes:cut_ancient_sandstone_slab"
       }
     }
   },

@@ -15,7 +15,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "yungscavebiomes:ancient_armor_trim_smithing_template_smithing_trim"
+        "recipes": "yungscavebiomes:ancient_armor_trim_smithing_template_smithing_trim"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

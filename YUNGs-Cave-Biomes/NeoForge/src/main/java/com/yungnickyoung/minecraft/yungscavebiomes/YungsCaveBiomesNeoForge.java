@@ -2,7 +2,6 @@ package com.yungnickyoung.minecraft.yungscavebiomes;
 
 import com.yungnickyoung.minecraft.yungscavebiomes.event.PlayerJoinHandler;
 import com.yungnickyoung.minecraft.yungscavebiomes.module.ConfigModuleNeoForge;
-import com.yungnickyoung.minecraft.yungscavebiomes.module.DecoratedPotPatternsModuleNeoForge;
 import com.yungnickyoung.minecraft.yungscavebiomes.module.NetworkModuleNeoForge;
 import com.yungnickyoung.minecraft.yungscavebiomes.module.TerraBlenderModuleNeoForge;
 import net.neoforged.bus.api.IEventBus;
@@ -17,7 +16,6 @@ public class YungsCaveBiomesNeoForge {
         ConfigModuleNeoForge.init(eventBus, container);
         NetworkModuleNeoForge.init(eventBus);
         TerraBlenderModuleNeoForge.init(eventBus);
-        DecoratedPotPatternsModuleNeoForge.init(eventBus);
         NeoForge.EVENT_BUS.addListener(PlayerJoinHandler::onPlayerJoin);
     }
 }

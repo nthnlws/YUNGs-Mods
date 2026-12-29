@@ -33,7 +33,7 @@
     "has_the_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "yungscavebiomes:brittle_red_sandstone"
+        "recipes": "yungscavebiomes:brittle_red_sandstone"
       }
     }
   },

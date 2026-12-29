@@ -17,132 +17,88 @@
       "dripstoneDecorations": false
     },
     "blockStates": {
-      "mainBlockState": {
-        "Name": "minecraft:spruce_planks"
-      },
-      "supportBlockState": {
-        "Name": "minecraft:spruce_fence"
-      },
-      "slabBlockState": {
-        "Name": "minecraft:spruce_slab"
-      },
-      "gravelBlockState": {
-        "Name": "minecraft:gravel"
-      },
-      "stoneWallBlockState": {
-        "Name": "minecraft:stone_brick_wall"
-      },
-      "stoneSlabBlockState": {
-        "Name": "minecraft:stone_brick_slab"
-      },
-      "trapdoorBlockState": {
-        "Name": "minecraft:spruce_trapdoor"
-      },
+      "mainBlockState": "minecraft:spruce_planks",
+      "supportBlockState": "minecraft:spruce_fence",
+      "slabBlockState": "minecraft:spruce_slab",
+      "gravelBlockState": "minecraft:gravel",
+      "stoneWallBlockState": "minecraft:stone_brick_wall",
+      "stoneSlabBlockState": "minecraft:stone_brick_slab",
+      "trapdoorBlockState": "minecraft:spruce_trapdoor",
       "smallLegBlockState": {
-        "Name": "minecraft:stripped_spruce_log",
-        "Properties": {
+        "id": "minecraft:stripped_spruce_log",
+        "properties": {
           "axis": "y"
         }
       }
     },
     "blockStateRandomizers": {
       "mainRandomizer": {
-        "defaultBlockState": {
-          "Name": "minecraft:spruce_planks"
-        },
+        "defaultBlockState": "minecraft:spruce_planks",
         "entries": [
           {
-            "blockState": {
-              "Name": "minecraft:cobblestone"
-            },
+            "blockState": "minecraft:cobblestone",
             "probability": 0.1
           },
           {
-            "blockState": {
-              "Name": "minecraft:stone_bricks"
-            },
+            "blockState": "minecraft:stone_bricks",
             "probability": 0.1
           },
           {
-            "blockState": {
-              "Name": "minecraft:mossy_stone_bricks"
-            },
+            "blockState": "minecraft:mossy_stone_bricks",
             "probability": 0.1
           },
           {
-            "blockState": {
-              "Name": "minecraft:cracked_stone_bricks"
-            },
+            "blockState": "minecraft:cracked_stone_bricks",
             "probability": 0.1
           },
           {
-            "blockState": {
-              "Name": "minecraft:cave_air"
-            },
+            "blockState": "minecraft:cave_air",
             "probability": 0.2
           }
         ]
       },
       "floorRandomizer": {
-        "defaultBlockState": {
-          "Name": "minecraft:spruce_planks"
-        },
+        "defaultBlockState": "minecraft:spruce_planks",
         "entries": [
           {
-            "blockState": {
-              "Name": "minecraft:cobblestone"
-            },
+            "blockState": "minecraft:cobblestone",
             "probability": 0.1
           },
           {
-            "blockState": {
-              "Name": "minecraft:stone_bricks"
-            },
+            "blockState": "minecraft:stone_bricks",
             "probability": 0.1
           },
           {
-            "blockState": {
-              "Name": "minecraft:mossy_stone_bricks"
-            },
+            "blockState": "minecraft:mossy_stone_bricks",
             "probability": 0.1
           },
           {
-            "blockState": {
-              "Name": "minecraft:cracked_stone_bricks"
-            },
+            "blockState": "minecraft:cracked_stone_bricks",
             "probability": 0.1
           }
         ]
       },
       "brickRandomizer": {
-        "defaultBlockState": {
-          "Name": "minecraft:stone_bricks"
-        },
+        "defaultBlockState": "minecraft:stone_bricks",
         "entries": [
           {
-            "blockState": {
-              "Name": "minecraft:stone_bricks"
-            },
+            "blockState": "minecraft:stone_bricks",
             "probability": 0.333
           },
           {
-            "blockState": {
-              "Name": "minecraft:mossy_stone_bricks"
-            },
+            "blockState": "minecraft:mossy_stone_bricks",
             "probability": 0.333
           },
           {
-            "blockState": {
-              "Name": "minecraft:cracked_stone_bricks"
-            },
+            "blockState": "minecraft:cracked_stone_bricks",
             "probability": 0.333
           }
         ]
       },
       "legRandomizer": {
         "defaultBlockState": {
-          "Name": "minecraft:stripped_spruce_log",
-          "Properties": {
+          "id": "minecraft:stripped_spruce_log",
+          "properties": {
             "axis": "y"
           }
         },

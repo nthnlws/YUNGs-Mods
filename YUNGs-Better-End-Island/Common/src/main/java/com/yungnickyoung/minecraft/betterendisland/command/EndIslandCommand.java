@@ -1,24 +1,24 @@
 package com.yungnickyoung.minecraft.betterendisland.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.yungnickyoung.minecraft.betterendisland.world.IBetterDragonFight;
 import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.BooleanArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.level.Level;
 
 public class EndIslandCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext ctx, Commands.CommandSelection selection) {
         dispatcher.register(Commands.literal("end_island")
-                .requires((source) -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("reset")
                         .executes(context -> executeReset(context.getSource(), false))
-                        .then(Commands.argument("forceNewPortalPos", BoolArgumentType.bool())
-                                .executes(context -> executeReset(context.getSource(), BoolArgumentType.getBool(context, "forceNewPortalPos")))))
+                        .then(Commands.argument("forceNewPortalPos", BooleanArgument.bool())
+                                .executes(context -> executeReset(context.getSource(), BooleanArgument.getBool(context, "forceNewPortalPos")))))
         );
     }
 
