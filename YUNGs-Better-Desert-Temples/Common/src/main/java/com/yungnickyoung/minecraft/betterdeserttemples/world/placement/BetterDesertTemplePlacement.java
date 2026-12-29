@@ -15,7 +15,7 @@ import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
-import net.minecraft.world.level.levelgen.structure.placement.AbstractSpreadingStructurePlacement;
+import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
 
 import java.util.Optional;
@@ -23,7 +23,7 @@ import java.util.Optional;
 /**
  * Custom structure placement that avoids intersecting with oceans and rivers.
  */
-public class BetterDesertTemplePlacement extends AbstractSpreadingStructurePlacement {
+public class BetterDesertTemplePlacement extends RandomSpreadStructurePlacement {
     public static final MapCodec<BetterDesertTemplePlacement> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
             Vec3i.offsetCodec(16).optionalFieldOf("locate_offset", Vec3i.ZERO).forGetter(p -> p.locateOffset()),
             FrequencyReductionMethod.CODEC.optionalFieldOf("frequency_reduction_method", FrequencyReductionMethod.DEFAULT).forGetter(p -> p.frequencyReductionMethod()),
@@ -35,10 +35,6 @@ public class BetterDesertTemplePlacement extends AbstractSpreadingStructurePlace
             RandomSpreadType.CODEC.optionalFieldOf("spread_type", RandomSpreadType.LINEAR).forGetter(BetterDesertTemplePlacement::spreadType)
     ).apply(instance, instance.stable(BetterDesertTemplePlacement::new)));
 
-    private final int spacing;
-    private final int separation;
-    private final RandomSpreadType spreadType;
-
     public BetterDesertTemplePlacement(Vec3i locateOffset,
                                        FrequencyReductionMethod frequencyReductionMethod,
                                        Float frequency,
@@ -47,33 +43,7 @@ public class BetterDesertTemplePlacement extends AbstractSpreadingStructurePlace
                                        Integer spacing,
                                        Integer separation,
                                        RandomSpreadType randomSpreadType) {
-        super(locateOffset, frequencyReductionMethod, frequency, salt, exclusionZone);
-        this.spacing = spacing;
-        this.separation = separation;
-        this.spreadType = randomSpreadType;
-    }
-
-    public int spacing() {
-        return this.spacing;
-    }
-
-    public int separation() {
-        return this.separation;
-    }
-
-    public RandomSpreadType spreadType() {
-        return this.spreadType;
-    }
-
-    public ChunkPos getPotentialStructureChunk(long seed, int chunkX, int chunkZ) {
-        int spacedGridX = Math.floorDiv(chunkX, this.spacing);
-        int spacedGridZ = Math.floorDiv(chunkZ, this.spacing);
-        WorldgenRandom random = new WorldgenRandom(new LegacyRandomSource(0L));
-        random.setLargeFeatureWithSalt(seed, spacedGridX, spacedGridZ, this.salt());
-        int limit = this.spacing - this.separation;
-        int spreadX = this.spreadType.evaluate(random, limit);
-        int spreadZ = this.spreadType.evaluate(random, limit);
-        return new ChunkPos(spacedGridX * this.spacing + spreadX, spacedGridZ * this.spacing + spreadZ);
+        super(locateOffset, frequencyReductionMethod, frequency, salt, exclusionZone, spacing, separation, randomSpreadType);
     }
 
     @Override
@@ -97,7 +67,8 @@ public class BetterDesertTemplePlacement extends AbstractSpreadingStructurePlace
     }
 
     @Override
-    public MapCodec<BetterDesertTemplePlacement> codec() {
-        return CODEC;
+    @SuppressWarnings("unchecked")
+    public MapCodec<RandomSpreadStructurePlacement> codec() {
+        return (MapCodec<RandomSpreadStructurePlacement>) (MapCodec<?>) CODEC;
     }
 }

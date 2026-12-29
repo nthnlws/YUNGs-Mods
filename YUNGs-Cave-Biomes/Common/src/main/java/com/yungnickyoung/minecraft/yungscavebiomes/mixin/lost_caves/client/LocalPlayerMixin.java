@@ -6,6 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.chat.ChatAbilities;
+import net.minecraft.client.player.ItemActivation;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.AmbientSoundHandler;
 import net.minecraft.stats.StatsCounter;
@@ -25,7 +26,7 @@ public class LocalPlayerMixin {
     @Shadow @Final private List<AmbientSoundHandler> ambientSoundHandlers;
 
     @Inject(method = "<init>", at = @At("RETURN"))
-    public void yungscavebiomes_addLostCavesAmbientSoundHandler(final Minecraft minecraft, final ClientLevel level, final ClientPacketListener connection, final StatsCounter stats, final ClientRecipeBook recipeBook, final Input lastSentInput, final boolean wasSprinting, final ChatAbilities chatAbilities, final CallbackInfo ci) {
+    public void yungscavebiomes_addLostCavesAmbientSoundHandler(final Minecraft minecraft, final ClientLevel level, final ClientPacketListener connection, final StatsCounter stats, final ClientRecipeBook recipeBook, final Input lastSentInput, final boolean wasSprinting, final ChatAbilities chatAbilities, final ItemActivation itemActivation, final CallbackInfo ci) {
         this.ambientSoundHandlers.add(new LostCavesAmbientSoundsHandler(_this(), minecraft.getSoundManager()));
     }
 

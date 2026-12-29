@@ -11,12 +11,12 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
-import net.minecraft.world.level.levelgen.structure.placement.AbstractSpreadingStructurePlacement;
+import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
 
 import java.util.Optional;
 
-public class EnhancedRandomSpread extends AbstractSpreadingStructurePlacement {
+public class EnhancedRandomSpread extends RandomSpreadStructurePlacement {
     public static final MapCodec<EnhancedRandomSpread> CODEC = RecordCodecBuilder.<EnhancedRandomSpread>mapCodec(builder -> builder
                     .group(
                             Vec3i.offsetCodec(16).optionalFieldOf("locate_offset", Vec3i.ZERO).forGetter(placement -> placement.locateOffset()),
@@ -38,9 +38,6 @@ public class EnhancedRandomSpread extends AbstractSpreadingStructurePlacement {
     }
 
     private final Optional<EnhancedExclusionZone> enhancedExclusionZone;
-    private final int spacing;
-    private final int separation;
-    private final RandomSpreadType spreadType;
 
     public EnhancedRandomSpread(Vec3i locateOffset,
                                 FrequencyReductionMethod frequencyReductionMethod,
@@ -51,45 +48,14 @@ public class EnhancedRandomSpread extends AbstractSpreadingStructurePlacement {
                                 Integer spacing,
                                 Integer separation,
                                 RandomSpreadType randomSpreadType) {
-        super(locateOffset, frequencyReductionMethod, frequency, salt, exclusionZone);
+        super(locateOffset, frequencyReductionMethod, frequency, salt, exclusionZone, spacing, separation, randomSpreadType);
         this.enhancedExclusionZone = enhancedExclusionZone;
-        this.spacing = spacing;
-        this.separation = separation;
-        this.spreadType = randomSpreadType;
-    }
-
-    public int spacing() {
-        return this.spacing;
-    }
-
-    public int separation() {
-        return this.separation;
-    }
-
-    public RandomSpreadType spreadType() {
-        return this.spreadType;
-    }
-
-    public ChunkPos getPotentialStructureChunk(long seed, int sourceX, int sourceZ) {
-        int spacedGridX = Math.floorDiv(sourceX, this.spacing);
-        int spacedGridZ = Math.floorDiv(sourceZ, this.spacing);
-        WorldgenRandom random = new WorldgenRandom(new LegacyRandomSource(0L));
-        random.setLargeFeatureWithSalt(seed, spacedGridX, spacedGridZ, this.salt());
-        int limit = this.spacing - this.separation;
-        int spreadX = this.spreadType.evaluate(random, limit);
-        int spreadZ = this.spreadType.evaluate(random, limit);
-        return new ChunkPos(spacedGridX * this.spacing + spreadX, spacedGridZ * this.spacing + spreadZ);
     }
 
     @Override
-    protected boolean isPlacementChunk(ChunkGeneratorStructureState state, int sourceX, int sourceZ) {
-        ChunkPos chunkPos = this.getPotentialStructureChunk(state.getLevelSeed(), sourceX, sourceZ);
-        return chunkPos.x() == sourceX && chunkPos.z() == sourceZ;
-    }
-
-    @Override
-    public MapCodec<EnhancedRandomSpread> codec() {
-        return CODEC;
+    @SuppressWarnings("unchecked")
+    public MapCodec<RandomSpreadStructurePlacement> codec() {
+        return (MapCodec<RandomSpreadStructurePlacement>) (MapCodec<?>) CODEC;
     }
 
     @Override

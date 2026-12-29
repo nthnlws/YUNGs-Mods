@@ -1,6 +1,7 @@
 {
-    "pack": {
-        "description": "YUNG's Bridges resources",
-        "pack_format": 46
-    }
+  "pack": {
+    "description": "YUNG's Bridges resources",
+    "min_format": 104,
+    "max_format": 129
+  }
 }

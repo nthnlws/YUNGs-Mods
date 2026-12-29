@@ -1,6 +1,7 @@
 {
-    "pack": {
-        "description": "YUNG's Better Caves resources",
-        "pack_format": 34
-    }
+  "pack": {
+    "description": "YUNG's Better Caves resources",
+    "min_format": 104,
+    "max_format": 129
+  }
 }

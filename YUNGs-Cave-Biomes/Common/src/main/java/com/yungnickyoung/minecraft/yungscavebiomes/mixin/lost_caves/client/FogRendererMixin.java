@@ -10,12 +10,13 @@ import net.minecraft.client.renderer.fog.environment.WaterFogEnvironment;
 import net.minecraft.util.Mth;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -23,12 +24,13 @@ import java.util.List;
  */
 @Mixin(FogRenderer.class)
 public abstract class FogRendererMixin {
-    @Shadow @Final private static List<FogEnvironment> FOG_ENVIRONMENTS;
+    @Shadow @Final @Mutable private static List<FogEnvironment> FOG_ENVIRONMENTS;
 
     @Inject(method = "<clinit>", at = @At("TAIL"))
     private static void yungscavebiomes_setupLostCavesFog(final CallbackInfo ci) {
+        List<FogEnvironment> mutable = new ArrayList<>(FOG_ENVIRONMENTS);
         boolean added = false;
-        for (var iter = FOG_ENVIRONMENTS.listIterator(); iter.hasNext();) {
+        for (var iter = mutable.listIterator(); iter.hasNext();) {
             if (iter.next() instanceof WaterFogEnvironment) {
                 iter.add(new SandstormFogEnvironment());
                 added = true;
@@ -36,7 +38,8 @@ public abstract class FogRendererMixin {
             }
         }
         if (!added) {
-            FOG_ENVIRONMENTS.add(new SandstormFogEnvironment());
+            mutable.add(new SandstormFogEnvironment());
         }
+        FOG_ENVIRONMENTS = mutable;
     }
 }

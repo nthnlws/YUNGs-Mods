@@ -1,6 +1,7 @@
 {
-    "pack": {
-        "description": "YUNG's Better End Island resources",
-        "pack_format": 46
-    }
+  "pack": {
+    "description": "YUNG's Better End Island resources",
+    "min_format": 104,
+    "max_format": 129
+  }
 }

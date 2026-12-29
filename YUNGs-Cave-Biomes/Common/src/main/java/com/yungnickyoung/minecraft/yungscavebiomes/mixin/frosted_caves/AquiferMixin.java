@@ -34,6 +34,9 @@ public abstract class AquiferMixin implements Aquifer, AquiferBiomeResolverHolde
     @Inject(method = "computeFluid", at = @At("RETURN"), cancellable = true)
     private void yungscavebiomes_noLavaAquifersInFrostedCaves(int x, int y, int z, CallbackInfoReturnable<FluidStatus> cir) {
         NoiseBiomeResolver resolver = this.yungscavebiomes$biomeResolver;
+        if (resolver == null && AquiferBiomeResolverHolder.CURRENT_RESOLVER.isBound()) {
+            resolver = AquiferBiomeResolverHolder.CURRENT_RESOLVER.get();
+        }
         if (resolver == null) {
             return;
         }

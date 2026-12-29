@@ -16,12 +16,12 @@ import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
-import net.minecraft.world.level.levelgen.structure.placement.AbstractSpreadingStructurePlacement;
+import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
 
 import java.util.Optional;
 
-public class BetterJungleTemplePlacement extends AbstractSpreadingStructurePlacement {
+public class BetterJungleTemplePlacement extends RandomSpreadStructurePlacement {
     public static final MapCodec<BetterJungleTemplePlacement> CODEC = RecordCodecBuilder.<BetterJungleTemplePlacement>mapCodec(builder -> builder
                     .group(
                             Vec3i.offsetCodec(16).optionalFieldOf("locate_offset", Vec3i.ZERO).forGetter(placement -> placement.locateOffset()),
@@ -43,9 +43,6 @@ public class BetterJungleTemplePlacement extends AbstractSpreadingStructurePlace
     }
 
     private final Optional<EnhancedExclusionZone> enhancedExclusionZone;
-    private final int spacing;
-    private final int separation;
-    private final RandomSpreadType spreadType;
 
     public BetterJungleTemplePlacement(Vec3i locateOffset,
                                        FrequencyReductionMethod frequencyReductionMethod,
@@ -56,39 +53,14 @@ public class BetterJungleTemplePlacement extends AbstractSpreadingStructurePlace
                                        Integer spacing,
                                        Integer separation,
                                        RandomSpreadType randomSpreadType) {
-        super(locateOffset, frequencyReductionMethod, frequency, salt, exclusionZone);
+        super(locateOffset, frequencyReductionMethod, frequency, salt, exclusionZone, spacing, separation, randomSpreadType);
         this.enhancedExclusionZone = enhancedExclusionZone;
-        this.spacing = spacing;
-        this.separation = separation;
-        this.spreadType = randomSpreadType;
-    }
-
-    public int spacing() {
-        return this.spacing;
-    }
-
-    public int separation() {
-        return this.separation;
-    }
-
-    public RandomSpreadType spreadType() {
-        return this.spreadType;
-    }
-
-    public ChunkPos getPotentialStructureChunk(long seed, int sourceX, int sourceZ) {
-        int spacedGridX = Math.floorDiv(sourceX, this.spacing);
-        int spacedGridZ = Math.floorDiv(sourceZ, this.spacing);
-        net.minecraft.world.level.levelgen.WorldgenRandom random = new net.minecraft.world.level.levelgen.WorldgenRandom(new net.minecraft.world.level.levelgen.LegacyRandomSource(0L));
-        random.setLargeFeatureWithSalt(seed, spacedGridX, spacedGridZ, this.salt());
-        int limit = this.spacing - this.separation;
-        int spreadX = this.spreadType.evaluate(random, limit);
-        int spreadZ = this.spreadType.evaluate(random, limit);
-        return new ChunkPos(spacedGridX * this.spacing + spreadX, spacedGridZ * this.spacing + spreadZ);
     }
 
     @Override
-    public MapCodec<BetterJungleTemplePlacement> codec() {
-        return CODEC;
+    @SuppressWarnings("unchecked")
+    public MapCodec<RandomSpreadStructurePlacement> codec() {
+        return (MapCodec<RandomSpreadStructurePlacement>) (MapCodec<?>) CODEC;
     }
 
     @Override

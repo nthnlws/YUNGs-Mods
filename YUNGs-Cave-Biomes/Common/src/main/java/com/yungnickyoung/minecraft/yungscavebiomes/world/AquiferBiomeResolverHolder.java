@@ -4,10 +4,13 @@ import net.minecraft.world.level.biome.NoiseBiomeResolver;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Duck interface attached to {@code Aquifer.NoiseBasedAquifer} so
- * {@code frosted_caves.AquiferMixin} can query biomes during MC 26.4.1 terrain generation.
+ * Attaches MC 26.4.1's {@link NoiseBiomeResolver} to {@code Aquifer.NoiseBasedAquifer} so
+ * Frosted Caves can replace lava aquifers with water both during {@code NoiseChunk.<init>}
+ * ({@code findColumnMaxY}) and during {@code ChunkTerrainBuilder#fillChunk}.
  */
 public interface AquiferBiomeResolverHolder {
+    ScopedValue<NoiseBiomeResolver> CURRENT_RESOLVER = ScopedValue.newInstance();
+
     void yungscavebiomes$setBiomeResolver(@Nullable NoiseBiomeResolver resolver);
 
     @Nullable NoiseBiomeResolver yungscavebiomes$getBiomeResolver();

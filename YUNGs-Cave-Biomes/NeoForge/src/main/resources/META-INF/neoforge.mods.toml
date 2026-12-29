@@ -10,7 +10,8 @@ issueTrackerURL="https://github.com/YUNG-GANG/YUNGs-Mods/issues"
     credits="${mod_credits}"
     authors="YUNGNICKYOUNG, HellionGames, Sully, LudoCrypt, Jasmine, K.jpg, Neko, Frenderman, Refresh Studios"
     description="${mod_description}"
-    logoFile="logo.png"
+    bannerFile="logo.png"
+    iconFile="icon.png"
     displayURL="https://www.curseforge.com/minecraft/mc-mods/yungs-cave-biomes"
 
 [modproperties.${mod_id}]
